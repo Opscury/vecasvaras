@@ -14,6 +14,8 @@ import { VelnsScene } from './scenes/VelnsScene';
 import { OutroScene } from './scenes/OutroScene';
 import { StreamScene } from './scenes/StreamScene';
 import { attachQuality, bootWidth } from './core/quality';
+import { RijaScene } from './scenes/RijaScene';
+import { MielastsScene } from './scenes/MielastsScene';
 
 document.documentElement.lang = i18n.lang;
 
@@ -37,7 +39,7 @@ const game = new Phaser.Game({
   // crawl: a card that waits 0.7 s before taking a tap waited ten. A slow PC
   // should get choppy frames, not slow motion.
   fps: { min: 2 },
-  scene: [BootScene, TitleScene, IntroScene, VillageScene, JumisScene, VelnsScene, OutroScene, StreamScene],
+  scene: [BootScene, TitleScene, IntroScene, VillageScene, JumisScene, VelnsScene, OutroScene, StreamScene, RijaScene, MielastsScene],
 });
 
 audio.attach(game);

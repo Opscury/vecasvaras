@@ -283,3 +283,54 @@ granary and the bridge are, so the scene can set them per run:
 
 Group `village` in `scenes/assets.ts` when it arrives; `SCENE_NEEDS.Outro`
 already waits for that group.
+
+---
+
+## Chapter 2 sample — placeholder paintings (Dec 2026)
+
+Two backgrounds for the «Veļu laiks» sample (title screen → «2. nodaļa · paraugs», or
+`?nodala=2`). **Placeholders only**, made with Seedream 5.0 Lite through Picsart, and said
+to be so on screen. Anda Viška paints the real ones; the hotspot positions at the top of
+`RijaScene.ts` and `MielastsScene.ts` must be re-measured when hers go in.
+
+| File | Source | Scene |
+|---|---|---|
+| `public/art/ch2_rija.jpg` | `art-src/ch2/rija_placeholder.jpg` (2560×1440) | Heating the rija |
+| `public/art/ch2_velu_galds.jpg` | `art-src/ch2/velu_galds_placeholder.jpg` (2560×1440) | The feast of the dead |
+
+What is wrong in them, for the brief to Anda (check against the Open-Air Museum's Zemgale
+farmstead, not against these):
+
+- **The rija oven has a stovepipe.** A Zemgale rija of the 1860s is a smoke barn: the oven
+  (rijas krāsns) has no chimney and the smoke goes up through the drying room. The oven
+  also reads as a bread oven. The rooster in the doorway is fine.
+- **The table scene is too tidy and too lit.** The art bible wants one warm key light (the
+  splinter) and everything clickable in the brightest 20%. The cracked mug and the pipe sit
+  near the dark edge here.
+- **The chair** is a generic ladder-back; benches are right for the period, one chair pulled
+  out is the plan's trace of the dead.
+- The six objects are all there and readable: pipe, spindle, child's spoon, brass button,
+  red ribbon, cracked mug. Keep them that readable at phone size.
+
+Prompts used (negative prompt for both: people, faces, ghosts, skulls, text, watermark,
+modern objects, electric light, symbols on walls, swastika, fantasy, cartoon):
+
+> 19th-century realist oil painting, interior of a Latvian Zemgale threshing barn (rija) in
+> the 1860s on a cold autumn evening. Dark log walls blackened by smoke, a large low
+> clay-and-fieldstone drying oven on the left with a small fire glowing in its mouth, rye
+> sheaves hung on poles under the smoky roof beams, an earthen threshing floor, a wooden
+> flail leaning on the wall, an open plank door on the right showing grey-violet dusk mist
+> outside, a red rooster standing on the door threshold. One warm key light from the oven
+> mouth, everything else cool grey-violet. Soft fill, limited visible brushwork, painterly,
+> wide establishing view, no people.
+
+> 19th-century realist oil painting, interior of a Latvian Zemgale farmhouse living room
+> (istaba) in the 1860s at night, seen straight on across a long scrubbed wooden table. The
+> table is laid for six absent guests: six wooden bowls with porridge and meat, a round loaf
+> of dark rye bread, a jug of beer, wooden spoons standing upright in the bowls. Beside each
+> bowl one small personal object, spaced evenly left to right: a clay tobacco pipe, a wooden
+> spindle with wool, a tiny child's wooden spoon, a single brass military coat button, a
+> faded red ribbon, a cracked clay mug. Empty wooden benches, one chair pulled out. The only
+> light is a burning pine splinter (skals) in an iron holder at the end of the table, warm
+> orange key light falling off into deep grey-violet darkness, log walls, small window with
+> blue night. Quiet, solemn, soft fill, limited visible brushwork, no people.

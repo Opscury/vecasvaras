@@ -21,7 +21,7 @@ export const TITLE_ASSETS: readonly Asset[] = [['bg-title', 'title.jpg']];
  * The item icons ride with the village: the bag can be opened in any scene,
  * and all of them together are smaller than one painting.
  */
-export type ArtGroup = 'village' | 'field' | 'bog' | 'book';
+export type ArtGroup = 'village' | 'field' | 'bog' | 'book' | 'ch2';
 
 export const ART_GROUPS: Record<ArtGroup, readonly Asset[]> = {
   village: [
@@ -80,10 +80,16 @@ export const ART_GROUPS: Record<ArtGroup, readonly Asset[]> = {
     ['codex-velnaTilts', 'codex_velnaTilts.webp'],
     ['codex-gailis', 'codex_gailis.webp'],
   ],
+  // The chapter 2 sample (Dec 2026). Placeholder paintings made with an AI
+  // tool, to be replaced by Anda Viška's; sources in art-src/ch2/.
+  ch2: [
+    ['bg-ch2-rija', 'ch2_rija.jpg'],
+    ['bg-ch2-galds', 'ch2_velu_galds.jpg'],
+  ],
 };
 
 /** The order the groups are fetched in, when nothing is asking for one. */
-export const ART_ORDER: readonly ArtGroup[] = ['village', 'field', 'bog', 'book'];
+export const ART_ORDER: readonly ArtGroup[] = ['village', 'field', 'bog', 'book', 'ch2'];
 
 /** What each scene must have before it may start. Scenes not listed need nothing. */
 export const SCENE_NEEDS: Readonly<Record<string, readonly ArtGroup[]>> = {
@@ -92,6 +98,8 @@ export const SCENE_NEEDS: Readonly<Record<string, readonly ArtGroup[]>> = {
   Outro: ['village'],
   Jumis: ['village', 'field'],
   Velns: ['village', 'bog'],
+  Ch2Rija: ['ch2'],
+  Ch2Mielasts: ['ch2'],
 };
 
 /** Every image in every group, flat — for checks that want the whole set. */
@@ -115,6 +123,7 @@ export const ART_SHEETS: Record<ArtGroup, readonly Sheet[]> = {
   field: [],
   bog: [['cat-walk', 'cat_walk_sheet.webp', { frameWidth: 300, frameHeight: 150 }]],
   book: [],
+  ch2: [],
 };
 
 export const GAME_SHEETS: readonly Sheet[] = ART_ORDER.flatMap((g) => ART_SHEETS[g]);

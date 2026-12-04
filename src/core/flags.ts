@@ -24,4 +24,9 @@ export const flags = {
    * is given, so nothing unchecked is ever presented to players as tradition.
    */
   draftFolklore: import.meta.env.DEV || params.get('folklore') === 'draft',
+  /**
+   * `?nodala=2` opens the chapter 2 sample straight from the title, for a
+   * link in the VKKF application or on the project page.
+   */
+  chapterTwo: params.get('nodala') === '2',
 };
