@@ -18,7 +18,8 @@ import { flags } from './flags';
  * frame looks the same and costs half as much.
  *
  * If the frames still come slowly, it steps down a size, and remembers that
- * for the next visit. `?q=1920` (or 1280, 960…) pins a width for testing.
+ * for the rest of the visit (the session, not for good: a frame watch can be
+ * fooled, and a wrong guess should not follow a machine around). `?q=1920` (or 1280, 960…) pins a width for testing.
  */
 
 /** Widths the canvas may take, all 16:9. */
@@ -30,7 +31,7 @@ const pinned = Number(params.get('q')) || 0;
 
 const readCap = (): number => {
   try {
-    return Number(localStorage.getItem(STORE)) || Layout.width;
+    return Number(sessionStorage.getItem(STORE)) || Layout.width;
   } catch {
     return Layout.width;
   }
@@ -38,7 +39,7 @@ const readCap = (): number => {
 
 const writeCap = (w: number): void => {
   try {
-    localStorage.setItem(STORE, String(w));
+    sessionStorage.setItem(STORE, String(w));
   } catch {
     /* best effort */
   }
@@ -140,7 +141,9 @@ export function attachQuality(game: Phaser.Game): void {
     const now = performance.now();
     const d = now - last;
     last = now;
-    if (d <= 0 || d > 1000 || document.hidden) return;
+    // Only while someone is looking: a window behind another one, or a pane
+    // the browser has put to the side, is throttled without being `hidden`.
+    if (d <= 0 || d > 1000 || document.hidden || !document.hasFocus()) return;
     frames.push(d);
     if (frames.length < 90) return;
     frames.sort((a, b) => a - b);
