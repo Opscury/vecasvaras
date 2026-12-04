@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { allEntries, beliefCite, WORKS } from './avoti';
+import { allEntries, beliefCite, chapter2Entries, WORKS } from './avoti';
+import { dainas } from './dainas';
 import { beliefs } from './ticejumi';
 import { LORE_ORDER } from '../core/lore';
 import { renderAvoti } from '../avoti-render';
@@ -54,6 +55,20 @@ describe('Avoti — the sources list', () => {
     expect(html).toContain('lang="en"');
     expect(html).toContain('garamantas.lv');
     expect(html).not.toMatch(/<script/i);
-    expect(html.split('class="entry"').length - 1).toBe(entries.length * 2);
+    expect(html.split('class="entry"').length - 1).toBe((entries.length + chapter2Entries().length) * 2);
+    expect(html).toContain('id="velu-laiks"');
+  });
+
+  it('flags every LD number nobody has looked up at dainuskapis.lv', () => {
+    Object.entries(dainas).forEach(([key, d]) => {
+      const e = entries.find((x) => x.key === `daina:${key}`);
+      expect(e, key).toBeDefined();
+      if (d.ldChecked) expect(e!.pending, key).toBeUndefined();
+      else expect(e!.pending?.lv, key).toContain(d.ld);
+    });
+    const html = renderAvoti('2026-12-04');
+    Object.values(dainas)
+      .filter((d) => !d.ldChecked)
+      .forEach((d) => expect(html).toContain(`${d.ld} numurs vēl jāsalīdzina`));
   });
 });

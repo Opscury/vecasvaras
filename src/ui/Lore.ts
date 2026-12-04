@@ -8,7 +8,7 @@ import { keysOf, setModal } from './keys';
 import { audio } from '../core/audio';
 import { walkSign } from './Sign';
 import { makeParchment } from '../fx/textures';
-import { allEntries, AVOTI_PATH, AVOTI_TEXT, AVOTI_URL_LABEL, GARAMANTAS_URL, STATUS_EXPLAIN, STATUS_LABEL, WORKS, type SourceStatus } from '../content/avoti';
+import { allEntries, ch2CountLine, AVOTI_PATH, AVOTI_TEXT, AVOTI_URL_LABEL, GARAMANTAS_URL, STATUS_EXPLAIN, STATUS_LABEL, WORKS, type SourceStatus } from '../content/avoti';
 
 const num = (n: number): { lv: string; en: string } => L(String(n), String(n));
 
@@ -510,7 +510,13 @@ export class LorePage {
     y += 8;
     const fiction = this.para(cx, y, t(AVOTI_TEXT.fiction), { size: 21, color: INK_FAINT, italic: true });
     out.push(fiction);
-    y += fiction.height;
+    y += fiction.height + 18;
+
+    // Chapter two's sources are chosen before its scenes exist: say so here,
+    // and leave the list itself to the sources page.
+    const ch2 = this.para(cx, y, t(ch2CountLine(AVOTI_TEXT.bookCh2)), { size: 21, color: RED_HEX, italic: true });
+    out.push(ch2);
+    y += ch2.height;
 
     this.fitLeaf(out, cx, top, y, page);
     return out;

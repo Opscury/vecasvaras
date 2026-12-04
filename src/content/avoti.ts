@@ -21,6 +21,7 @@ import type { LoreId } from '../core/lore';
 import { beliefs } from './ticejumi';
 import { dainas } from './dainas';
 import { opening, velns as velnsScript } from './script';
+import { REGION_LABEL, VELU_RECORDS, VELU_SCENE_LABEL, ZEMGALE_RECORDS, veluCite, veluUrl } from './velulaiks';
 
 export type SourceStatus = 'attested' | 'own';
 
@@ -120,6 +121,8 @@ export interface SourceEntry {
   /** A page to check it against, where there is one online. */
   url: string | null;
   note?: Loc;
+  /** Something about this entry still waits for a human check; shown as a flag. */
+  pending?: Loc;
 }
 
 const WHERE: Record<LoreId, Loc> = {
@@ -145,9 +148,18 @@ export function beliefCite(id: LoreId): Loc | null {
   return fillLoc(b.book === 'teikas' ? LPT : TIC, same(b.ref));
 }
 
+/** The flag for an LD number taken from Šmits but not yet looked up at dainuskapis.lv. */
+export function ldPending(ld: string, smitsNo: string): Loc {
+  return L(
+    `Teksts pārbaudīts pēc Šmita (Nr. ${smitsNo}). Pats ${ld} numurs vēl jāsalīdzina ar dainuskapis.lv.`,
+    `The text is checked against Šmits (no. ${smitsNo}). The number ${ld} itself is still to be compared with dainuskapis.lv.`,
+  );
+}
+
 /** The verse on an encounter's opening card: LD number, and where Šmits prints it. */
-function dainaEntry(key: keyof typeof dainas, title: Loc, where: Loc, smitsNo: string): SourceEntry {
+function dainaEntry(key: keyof typeof dainas, title: Loc, where: Loc): SourceEntry {
   const d = dainas[key];
+  const smitsNo = d.smits;
   return {
     key: `daina:${key}`,
     kind: 'daina',
@@ -156,6 +168,7 @@ function dainaEntry(key: keyof typeof dainas, title: Loc, where: Loc, smitsNo: s
     status: d.verified ? 'attested' : 'own',
     cite: fillLoc(L(`Latvju dainas, ${d.ld}; iespiesta P. Šmita «Latviešu tautas ticējumos», Nr. {}`, `Latvju dainas, ${d.ld}; printed in P. Šmits, Latviešu tautas ticējumi, no. {}`), same(smitsNo)),
     url: d.source,
+    pending: d.ldChecked ? undefined : ldPending(d.ld, smitsNo),
   };
 }
 
@@ -176,7 +189,7 @@ function beliefEntry(id: LoreId): SourceEntry {
 export function allEntries(): SourceEntry[] {
   const out: SourceEntry[] = [];
 
-  out.push(dainaEntry('jumis', L('«Kur, Jumīti, tu gulēji…»', '“Where, little Jumis, did you sleep…”'), L('Lauka sākumā', 'Opening the field'), '12002'));
+  out.push(dainaEntry('jumis', L('«Kur, Jumīti, tu gulēji…»', '“Where, little Jumis, did you sleep…”'), L('Lauka sākumā', 'Opening the field')));
   out.push({
     key: 'karte:jumis',
     kind: 'ticejums',
@@ -217,7 +230,7 @@ export function allEntries(): SourceEntry[] {
       'Retold, not quoted: the wreath is woven from the grain being reaped, as Jumis is taken (11989), and handed to whoever the house belongs to (11990). The last stalks are left standing in the field and decked with flowers (11990). In the game it is Mother Anna who wears the wreath.',
     ),
   });
-  out.push(dainaEntry('velns', L('«Ēdat, govis, purva zāli…»', '“Eat, cows, the grass of the bog…”'), L('Purva sākumā', 'Opening the bog'), '24910'));
+  out.push(dainaEntry('velns', L('«Ēdat, govis, purva zāli…»', '“Eat, cows, the grass of the bog…”'), L('Purva sākumā', 'Opening the bog')));
   out.push({
     key: 'karte:velns',
     kind: 'teika',
@@ -408,6 +421,41 @@ export function allEntries(): SourceEntry[] {
   return out;
 }
 
+/**
+ * Chapter two, «Veļu laiks», is not playable yet; these are the records its
+ * scenes will rest on (velulaiks.ts), listed apart from what the player meets
+ * today so the count of «folklore in the game» stays honest.
+ */
+export function chapter2Entries(): SourceEntry[] {
+  return VELU_RECORDS.map((r): SourceEntry => {
+    const scenes = r.scenes.map((sc) => VELU_SCENE_LABEL[sc]);
+    const region = REGION_LABEL[r.region];
+    const where = L(
+      `2. nodaļa: ${scenes.map((x) => x.lv).join(', ')}`,
+      `Chapter 2: ${scenes.map((x) => x.en).join(', ')}`,
+    );
+    const placeLine = r.region === 'nav' ? null : L(`Pierakstīts: ${r.place} (${region.lv}).`, `Recorded: ${r.place} (${region.en}).`);
+    const parts = [placeLine, r.retold, r.caveat].filter((x): x is Loc => !!x);
+    return {
+      key: `velu:${r.no}`,
+      kind: (r.ldUnchecked ? 'daina' : 'ticejums') as EntryKind,
+      title: r.title,
+      where,
+      status: 'attested' as SourceStatus,
+      cite: veluCite(r),
+      url: veluUrl(r),
+      note: L(parts.map((x) => x.lv).join(' '), parts.map((x) => x.en).join(' ')),
+      pending: r.ldUnchecked ? ldPending(r.ldUnchecked, r.no) : undefined,
+    };
+  });
+}
+
+export const CH2_COUNT = { all: VELU_RECORDS.length, zemgale: ZEMGALE_RECORDS.length };
+
+/** «{} records, {} of them from Zemgale», filled. */
+export const ch2CountLine = (tpl: Loc, n: (k: number) => string = String): Loc =>
+  fillLoc(fillLoc(tpl, same(n(CH2_COUNT.all))), same(n(CH2_COUNT.zemgale)));
+
 export const AVOTI_TEXT = {
   heading: L('Avoti', 'Sources'),
   intro: L(
@@ -432,6 +480,17 @@ export const AVOTI_TEXT = {
     'The paintings and some of the sounds were made with AI tools under the author’s direction and then edited. The folklore texts are taken from the sources listed here.',
   ),
   corrections: L('Ja pamani kļūdu vai zini labāku avotu, lūdzu, raksti:', 'If you spot a mistake or know a better source, please write:'),
+  ch2: L('Otrā nodaļa «Veļu laiks» (top)', 'Chapter two, «Veļu laiks» (in the making)'),
+  ch2Intro: L(
+    'Otrā nodaļa vēl nav spēlējama. Šie ir pieraksti, uz kuriem balstīsies tās ainas: Miķeļi, rija, veļu mielasts un Mārtiņi. Ainu centrā ir Zemgalē pierakstītais: veļu mielošana rijā Mārtiņu vakarā (Vecumnieki, Šmits 32542) un Rijas dievs uz rijas krāsns vai aiz tās (Rundāle, Šmits 32546). Katrs pieraksts izlasīts Šmita krājumā; ar oriģinālpierakstiem Latviešu folkloras krātuvē tie vēl nav salīdzināti.',
+    'Chapter two is not playable yet. These are the records its scenes will rest on: Miķeļi, the threshing barn, the feast for the dead and Mārtiņi. At the centre are customs written down in Zemgale: feeding the dead in the barn on Mārtiņi eve (Vecumnieki, Šmits 32542) and the barn god on or behind the barn oven (Rundāle, Šmits 32546). Every record has been read in Šmits’ collection; they have not yet been compared with the original manuscripts at the Archives of Latvian Folklore.',
+  ),
+  ch2Count: L('{} pieraksti, {} no tiem Zemgalē', '{} records, {} of them from Zemgale'),
+  pending: L('Vēl jāpārbauda', 'Still to check'),
+  bookCh2: L(
+    'Otrajai nodaļai «Veļu laiks» jau atlasīti {} pieraksti, {} no tiem Zemgalē. Tie ir avotu lapā.',
+    'For chapter two, «Veļu laiks», {} records are already chosen, {} of them from Zemgale. They are on the sources page.',
+  ),
   /** The book's last spread. */
   bookLeft: L('Kas citēts un kas izdomāts:', 'What is quoted and what is invented:'),
   bookFull: L('Visi avoti ar numuriem un saitēm:', 'Every source, with numbers and links:'),

@@ -14,6 +14,8 @@ import type { Lang, Loc } from './core/i18n';
 import {
   allEntries,
   AVOTI_TEXT,
+  chapter2Entries,
+  ch2CountLine,
   CONTACT_EMAIL,
   GARAMANTAS_URL,
   KIND_LABEL,
@@ -47,17 +49,21 @@ function entry(e: SourceEntry, lang: Lang): string {
     ? `<p class="open"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(UI.open[lang])} ↗</a></p>`
     : '';
   const note = e.note ? `<p class="note">${esc(e.note[lang])}</p>` : '';
+  const pending = e.pending
+    ? `<p class="pending"><span class="tag tag-pending">${esc(AVOTI_TEXT.pending[lang])}</span> ${esc(e.pending[lang])}</p>`
+    : '';
   return `
       <li class="entry">
         <div class="meta"><span>${esc(KIND_LABEL[e.kind][lang])}</span><span>${esc(e.where[lang])}</span></div>
         <h3>${esc(e.title[lang])}</h3>
         <span class="tag tag-${e.status}">${esc(STATUS_LABEL[e.status][lang])}</span>
-        ${cite}${note}${link}
+        ${cite}${pending}${note}${link}
       </li>`;
 }
 
 function body(lang: Lang, updated: string): string {
   const entries = allEntries();
+  const ch2 = chapter2Entries();
   const legend = STATUSES.map((st) => {
     const n = entries.filter((e) => e.status === st).length;
     return `<li><span class="tag tag-${st}">${esc(STATUS_LABEL[st][lang])}</span> <span class="count">${n}</span><br><span class="muted">${esc(STATUS_EXPLAIN[st][lang])}</span></li>`;
@@ -86,6 +92,13 @@ function body(lang: Lang, updated: string): string {
       <section>
         <h2>${esc(AVOTI_TEXT.entries[lang])}</h2>
         <ol class="entries">${entries.map((e) => entry(e, lang)).join('')}
+        </ol>
+      </section>
+      <section id="velu-laiks">
+        <h2>${esc(AVOTI_TEXT.ch2[lang])}</h2>
+        <p>${esc(AVOTI_TEXT.ch2Intro[lang])}</p>
+        <p class="count">${esc(ch2CountLine(AVOTI_TEXT.ch2Count)[lang])}</p>
+        <ol class="entries ch2">${ch2.map((e) => entry(e, lang)).join('')}
         </ol>
       </section>
       <section>

@@ -156,6 +156,11 @@ put in the book — and nothing in the book claims them.
 ## Still to do by a human
 
 - Confirm LD 28543 and LD 28994 at dainuskapis.lv (bot-checked from here).
+  Until then `ldChecked: false` in `dainas.ts`, and «Avoti» shows a «Vēl
+  jāpārbauda» flag next to each. The card under the verse now reads
+  «LD 28543 · Šmits 12002», so it names what the text was checked against.
+  Same for LD 31581 (the «rijnieciņš» song, chapter two, below).
+- Retellings in `src/content/velulaiks.ts` (chapter two) want a native proofread.
 - A native proofread of the lines marked `NEW` in `src/content/`.
 
 ---
@@ -189,3 +194,36 @@ quotation, and it says so in «Avoti» (`karte:jumis`, `karte:velns`).
 After each encounter the matching **ticējums** is shown in full on a card
 (quoted from `ticejumi.ts`, unchanged): Jumis or Jumis klētī after the field,
 Gailis or Velna tilts after the bog.
+
+---
+
+## Chapter two, «Veļu laiks» — records chosen (Dec 2026)
+
+Chapter two is not playable yet. Its records are in `src/content/velulaiks.ts`
+(one entry per Šmits number: place, collector, short verbatim quote, LV/EN
+retelling, which scene it backs, and any caution), with the full text of each
+in `sources.ts` → `TICEJUMI_VELU`. All 23 were read again in full at
+valoda.ailab.lv on **4 Dec 2026**; `velulaiks.test.ts` fails if a quote drifts.
+Scenes import by number: `veluEntry('32546')`.
+
+They are listed on `/avoti/#velu-laiks` as a separate section, not counted
+among «the folklore in the game», and the book's «Avoti» leaf mentions them.
+
+**Zemgale (the chapter rests on these):** 32542 Vecumnieki (veļu mielošana in
+the rija on Mārtiņu vakars), 32546 Rundāle (Rijas dievs on or behind the rija
+oven), 32502 Vecumnieki, 32500 Lielplatone, 32489 Kroņa-Vircava, 32568 and
+32570 Īle, 25524 Jelgava, 19470 Valgunde.
+
+**Kept with a caution, shown on the page:**
+
+| Record | Why the caution |
+|---|---|
+| 25530 Rijas kungs | Latgale (B. Eriņa). The rija scene rests on 32546 instead |
+| 32517, 32518 | Latin Jesuit reports **from Latgale**, 1598 and 1606; quoted only through Šmits' Latvian translation, as an outsider's account |
+| 32521 | Einhorn 1649, the oldest. That he wrote it in Jelgava is **not confirmed**; the game does not claim it |
+| 32591 Veļu māte | One record (Biksere, Vidzeme): mentioned, never shown |
+| 19479, 19480 | Vidzeme; the rooster at Mārtiņi is told, not shown |
+| 25529 «Nāc ārā, rijnieciņ» | A daina Šmits prints as LD 31581; **number not checked at dainuskapis.lv**. Naming the rooster «rijnieks» is the game's own |
+
+Checked against Šmits (1940–41), not the manuscripts. The page says so, and the
+planned Folkloras krātuve consultation is where the originals get looked at.

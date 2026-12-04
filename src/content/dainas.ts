@@ -32,10 +32,19 @@ export interface Daina {
   en: string;
   /** The Barons number, shown under the verse. */
   ld: string;
+  /** The Šmits «Ticējumi» record that prints the verse — what it was checked against. */
+  smits: string;
   /** Where the text was checked. */
   source: string;
   /** Flip to true only after you have compared it to the source. */
   verified: boolean;
+  /**
+   * The text is checked against the Šmits print (`verified`), but has the LD
+   * number itself been looked up at dainuskapis.lv? Until it has, «Avoti»
+   * says so next to the number. dainuskapis.lv sits behind a Cloudflare check
+   * that build machines and agents must not get past, so a person does this.
+   */
+  ldChecked: boolean;
 }
 
 export const dainas: Record<'jumis' | 'velns', Daina> = {
@@ -50,8 +59,10 @@ export const dainas: Record<'jumis' | 'velns', Daina> = {
     lv: 'Kur, Jumīti, tu gulēji\nŠo garo vasariņu?\n– Tīrumiņa vidiņā\nZem pelēku akmentiņu.',
     en: 'Where, little Jumis, did you sleep\nall this long summer?\n– In the middle of the field,\nunder a grey stone.',
     ld: 'LD 28543',
+    smits: '12002',
     source: 'https://valoda.ailab.lv/folklora/ticejumi/jumis.htm',
     verified: true,
+    ldChecked: false,
   },
   // The earlier Devil verse was written from memory and is in no collection;
   // it has been dropped. This one is real: a herding song about the bog,
@@ -62,10 +73,19 @@ export const dainas: Record<'jumis' | 'velns', Daina> = {
     lv: "Ēdat, govis, purva zāli,\nNedzeŗt purva ūdentiņu:\nVelna bērni piebradāj'ši\nSpalvainām kājiņām.",
     en: 'Eat, cows, the grass of the bog,\ndo not drink the bog water:\nthe Devil’s children have waded in it\nwith their hairy little feet.',
     ld: 'LD 28994',
+    smits: '24910',
     source: 'https://valoda.ailab.lv/folklora/ticejumi/purvs.htm',
     verified: true,
+    ldChecked: false,
   },
 };
+
+/**
+ * The line under the verse on the card. Both numbers: the LD number is the one
+ * people look up, the Šmits record is where the text was actually checked
+ * (the LD number itself waits on dainuskapis.lv — see `ldChecked`).
+ */
+export const dainaCardCite = (key: keyof typeof dainas): string => `${dainas[key].ld} · Šmits ${dainas[key].smits}`;
 
 /** Loc-shaped accessor so scenes can hand a daina to the normal text pipeline. */
 export const dainaText = (key: keyof typeof dainas): Loc => ({
