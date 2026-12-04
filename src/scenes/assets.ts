@@ -10,7 +10,7 @@ type Sheet = readonly [string, string, Phaser.Types.Loader.FileTypes.ImageFrameC
  * Just enough to draw the menu. Loading all 4 MB of art before the title was a
  * dark screen with a 3px bar for seven seconds on a slow connection.
  */
-export const TITLE_ASSETS: readonly Asset[] = [['bg-title', 'title.jpg']];
+export const TITLE_ASSETS: readonly Asset[] = [['bg-title', 'title.webp']];
 
 /**
  * The rest of the art, in groups, streamed in the background by `StreamScene`
@@ -25,7 +25,7 @@ export type ArtGroup = 'village' | 'field' | 'bog' | 'book' | 'ch2';
 
 export const ART_GROUPS: Record<ArtGroup, readonly Asset[]> = {
   village: [
-    ['bg-village', 'village.jpg'],
+    ['bg-village', 'village.webp'],
     ['granary-good', 'granary_full.webp'],
     ['granary-poor', 'granary_poor.webp'],
     // v3 is flat with a footing at each end, so it sits across the stream instead
@@ -58,14 +58,14 @@ export const ART_GROUPS: Record<ArtGroup, readonly Asset[]> = {
     ['primer-stone', 'primer_stone.png'],
   ],
   field: [
-    ['bg-field', 'field.jpg'],
+    ['bg-field', 'field.webp'],
     // The same field after the swing, aligned to field.jpg for a cross-fade.
-    ['bg-field-cut', 'field_cut.jpg'],
+    ['bg-field-cut', 'field_cut.webp'],
     ['jumis-stalk', 'jumis_stalk.webp'],
     ['jumis-bound', 'jumis_bound.webp'],
   ],
   bog: [
-    ['bg-bog', 'bog.jpg'],
+    ['bg-bog', 'bog.webp'],
     ['velns', 'velns.webp'],
     ['portrait-velns', 'portrait_velns.webp'],
   ],
