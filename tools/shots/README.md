@@ -3,7 +3,8 @@
 One file per thing worth looking at. `node tools/shot.mjs <name>` runs
 `<name>.mjs` against the built game (`npm run build` first) in a headless
 Chromium at phone size — 812×375 at 2×, touch — and drops PNGs in `shots/`.
-`SHOT_PORT` picks the local port (default 4173).
+`SHOT_PORT` picks the local port (default 4173). `SHOT_QUERY` is appended to
+the URL — `SHOT_QUERY=?q=1920` pins the render width (see `src/core/quality.ts`).
 
 A script is a list of steps. A step is one of:
 

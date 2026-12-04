@@ -117,7 +117,7 @@ if (PERF) {
   await cdp.send('Profiler.start');
   if (process.env.PERF_TRACE) await browser.startTracing(page, { path: path.join(out, 'perf-trace.json'), categories: ['devtools.timeline', 'disabled-by-default-devtools.timeline', 'v8.execute', 'blink', 'gpu', 'toplevel'] });
 }
-await page.goto(`http://localhost:${PORT}/`);
+await page.goto(`http://localhost:${PORT}/${process.env.SHOT_QUERY ?? ""}`);
 await page.waitForFunction(() => !!window.__game, { timeout: 30000 });
 if (PERF) {
   await page.evaluate(() => {

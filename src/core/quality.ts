@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { Layout } from './theme';
+import { Layout, Touch } from './theme';
 import { flags } from './flags';
 
 /**
@@ -71,10 +71,14 @@ const shownWidth = (): number => {
   return css * Math.min(window.devicePixelRatio || 1, 3);
 };
 
-/** The smallest step that still covers the screen (a little upscaling is invisible). */
+/**
+ * The smallest step that still covers the screen. On a desktop a little
+ * upscaling is invisible (a 1366 monitor gets 1280); a phone is read at arm's
+ * length and its type went soft, so it gets the full size it shows.
+ */
 const fitStep = (cap: number): number => {
   if (pinned) return Phaser.Math.Clamp(Math.round(pinned), 480, Layout.width);
-  const want = shownWidth() * 0.9;
+  const want = shownWidth() * (Touch ? 1 : 0.9);
   const fit = STEPS.find((s) => s >= want) ?? Layout.width;
   return Math.min(fit, cap, softwareGL ? 960 : Layout.width);
 };

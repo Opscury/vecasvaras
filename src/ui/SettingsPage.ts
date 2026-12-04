@@ -178,8 +178,9 @@ export class SettingsPage {
       .setOrigin(0.5, 1);
 
     // A card taller than a phone at large type is scaled to fit, not clipped.
-    // Grown for a phone like the rest of the UI, and fitted under the chips.
-    const fit = Math.min(UI_SCALE, (height - scaled(150)) / CARD.h, (width - 60) / CARD.w);
+    // Grown for a phone like the rest of the UI, and fitted under the chips
+    // and above the "tap outside" line, which used to run across its border.
+    const fit = Math.min(UI_SCALE, (height - scaled(150) - foot.height - 20) / CARD.h, (width - 60) / CARD.w);
     card.setScale(fit);
 
     card.setY(height / 2 + scaled(40));
