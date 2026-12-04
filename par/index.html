@@ -212,6 +212,10 @@
       .steps small { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; color: var(--ash); text-transform: uppercase; font-variant-numeric: normal; }
       .release { margin-top: clamp(2rem, 5vw, 3rem); display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--linen-dim); font-size: 1.05rem; }
       .release strong { color: var(--linen); font-weight: 700; }
+      .sample { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.6rem; }
+      .sample .btn { border-color: var(--ember); }
+      .sample .btn:hover { background: rgba(223, 138, 78, .12); }
+      .sample p { margin: 0; flex: 1 1 22rem; color: var(--ash); font-size: 1rem; font-style: italic; }
 
       /* ── where it stands ───────────────────────────── */
       .timeline { list-style: none; padding: 0; margin: 0; max-width: 48rem; }
@@ -577,6 +581,16 @@
             <span><span lang="lv">Latviski un angliski</span><span lang="en">Latvian and English</span></span>
             <span><span lang="lv">Darba lapa skolotājiem</span><span lang="en">A worksheet for teachers</span></span>
             <span><span lang="lv">Plānotais iznākšanas laiks: <strong>2027. gada 10. novembris, Mārtiņi</strong></span><span lang="en">Planned release: <strong>10 November 2027, Martinmas</strong></span></span>
+          </div>
+          <div class="sample">
+            <a class="btn btn-quiet" href="../?nodala=2">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+              <span lang="lv">Spēlēt otrās nodaļas paraugu</span><span lang="en">Play the chapter two sample</span>
+            </a>
+            <p>
+              <span lang="lv">Paraugā ir rija un veļu mielasts. Attēli tajā ir pagaidu, tapuši ar MI rīku palīdzību, un to saka arī pats paraugs.</span>
+              <span lang="en">The sample has the drying barn and the feast of the dead. Its pictures are placeholders made with AI tools, and the sample says so itself.</span>
+            </p>
           </div>
         </div>
       </section>
