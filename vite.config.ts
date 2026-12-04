@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'node:path';
 import { renderAvoti } from './src/avoti-render';
+import { allEntries } from './src/content/avoti';
 
 /**
  * The «Avoti» page is rendered to static HTML from src/content/avoti.ts at
@@ -14,11 +15,26 @@ function avoti(): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler(html, ctx) {
-        if (!ctx.filename.replace(/\\/g, '/').endsWith('/avoti/index.html')) return html;
+        const file = ctx.filename.replace(/\\/g, '/');
+        if (file.endsWith('/par/index.html')) return fillParCounts(html);
+        if (!file.endsWith('/avoti/index.html')) return html;
         return html.replace('<!--AVOTI-->', renderAvoti(updated));
       },
     },
   };
+}
+
+/**
+ * The project page (/par/) shows how many sourced pieces the game has. The
+ * numbers come from the same list as /avoti/, so they never go stale.
+ */
+function fillParCounts(html: string): string {
+  const n: Record<string, number> = { own: 0 };
+  for (const e of allEntries()) {
+    if (e.status === 'own') n.own++;
+    else n[e.kind] = (n[e.kind] ?? 0) + 1;
+  }
+  return html.replace(/<!--PAR:(\w+)-->/g, (_, k: string) => String(n[k] ?? 0));
 }
 
 export default defineConfig({
@@ -33,6 +49,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         avoti: resolve(__dirname, 'avoti/index.html'),
+        par: resolve(__dirname, 'par/index.html'),
       },
     },
   },

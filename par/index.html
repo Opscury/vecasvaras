@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Par spēli — Senciems</title>
+    <meta name="description" content="«Senciems» ir bezmaksas pārlūka spēle par gadu Zemgales zemnieku ciemā 19. gadsimta 60.–70. gados. Katrs ticējums spēlē ir ar avotu. Par projektu, avotiem, otro nodaļu «Veļu laiks» un autoru." />
+    <link rel="canonical" href="https://senciems.protu.lv/par/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://senciems.protu.lv/par/" />
+    <meta property="og:site_name" content="Senciems" />
+    <meta property="og:locale" content="lv_LV" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:title" content="Senciems — pārlūka spēle par latviešu ticējumiem" />
+    <meta property="og:description" content="Viens gads Zemgales zemnieku ciemā 19. gadsimta 60.–70. gados. Katrs ticējums spēlē ir ar avotu." />
+    <meta property="og:image" content="https://senciems.protu.lv/par/img/og.jpg" />
+    <meta property="og:image:alt" content="Senciems: akmens miglainā egļu mežā" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#14161a" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314161a'/%3E%3Cg stroke='%23c9a24a' stroke-width='5' stroke-linecap='round' fill='none'%3E%3Cpath d='M10 27 L35 7 M54 27 L29 7 M10 37 L35 57 M54 37 L29 57'/%3E%3C/g%3E%3C/svg%3E" />
+    <link rel="preload" href="/par/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/par/fonts/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Fonts are self-hosted (OFL): Gloock for display, Alegreya for reading,
+         IBM Plex Mono for archive numbers. Latin + Latin Extended, so every
+         Latvian letter renders in the same face. */
+      @font-face { font-family: 'Gloock'; font-display: swap; src: url(/par/fonts/gloock-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+      @font-face { font-family: 'Gloock'; font-display: swap; src: url(/par/fonts/gloock-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family: 'Alegreya'; font-display: swap; font-weight: 400; src: url(/par/fonts/alegreya-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+      @font-face { font-family: 'Alegreya'; font-display: swap; font-weight: 400; src: url(/par/fonts/alegreya-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family: 'Alegreya'; font-display: swap; font-weight: 400; font-style: italic; src: url(/par/fonts/alegreya-latin-ext-400-italic.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+      @font-face { font-family: 'Alegreya'; font-display: swap; font-weight: 400; font-style: italic; src: url(/par/fonts/alegreya-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family: 'Alegreya'; font-display: swap; font-weight: 700; src: url(/par/fonts/alegreya-latin-ext-700-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+      @font-face { font-family: 'Alegreya'; font-display: swap; font-weight: 700; src: url(/par/fonts/alegreya-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+      @font-face { font-family: 'Plex Mono'; font-display: swap; src: url(/par/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+      @font-face { font-family: 'Plex Mono'; font-display: swap; src: url(/par/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+      /* The game's own palette: its night ground, its parchment text, the
+         straw gold of the Jumis sign. Ember is the splinter light of the
+         veļu laiks, and marks only what is being made now. */
+      :root {
+        --night: #14161a;
+        --night-2: #1b1e23;
+        --rule: #2d3138;
+        --linen: #e8dfcd;
+        --linen-dim: #b9ae97;
+        --ash: #8a7f6b;
+        --straw: #c9a24a;
+        --straw-hi: #e0bd68;
+        --ember: #df8a4e;
+        --display: 'Gloock', Georgia, 'Times New Roman', serif;
+        --text: 'Alegreya', Georgia, 'Times New Roman', serif;
+        --mono: 'Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+        --gutter: clamp(16px, 4vw, 48px);
+        --wide: 72rem;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0; background: var(--night); color: var(--linen);
+        font: 400 1.1875rem/1.6 var(--text);
+        font-variant-numeric: oldstyle-nums;
+        -webkit-font-smoothing: antialiased;
+      }
+      img { display: block; max-width: 100%; height: auto; }
+      a { color: var(--straw-hi); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+      a:hover { color: var(--linen); }
+      :focus-visible { outline: 2px solid var(--straw-hi); outline-offset: 3px; border-radius: 2px; }
+      p { margin: 0 0 1em; }
+      h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -.005em; }
+      .tag {
+        font-family: var(--mono); font-size: .75rem; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--ash); font-variant-numeric: normal;
+      }
+      .tag b { font-weight: 400; color: var(--straw); }
+
+      /* Two languages in one document. Latvian shows without scripts. */
+      html:not([lang='en']) [lang='en'] { display: none !important; }
+      html[lang='en'] [lang='lv'] { display: none !important; }
+
+      .wrap { width: 100%; max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+
+      /* ── top bar ───────────────────────────────────── */
+      .bar {
+        position: absolute; inset: 0 0 auto; z-index: 5;
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 14px var(--gutter);
+      }
+      .brand { display: flex; align-items: center; gap: .6rem; color: var(--linen); text-decoration: none; font-family: var(--display); font-size: 1.15rem; }
+      .brand svg { width: 26px; height: 26px; }
+      .bar nav { display: flex; align-items: center; gap: .4rem; }
+      .chip {
+        font: inherit; font-size: .95rem; color: var(--linen); text-decoration: none; cursor: pointer;
+        background: rgba(20, 22, 26, .55); border: 1px solid rgba(232, 223, 205, .28);
+        border-radius: 999px; padding: .3rem .9rem; line-height: 1.3;
+        transition: border-color .2s ease, background .2s ease;
+      }
+      .chip:hover { border-color: var(--straw); color: var(--linen); background: rgba(20, 22, 26, .8); }
+
+      /* ── hero ──────────────────────────────────────── */
+      .hero { position: relative; min-height: min(92vh, 900px); display: flex; align-items: flex-end; overflow: hidden; }
+      .hero picture, .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .hero picture img { object-fit: cover; object-position: 30% 40%; }
+      /* A scrim, not a light: the picture sinks into the page's night. */
+      .hero::after {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background:
+          linear-gradient(180deg, rgba(20,22,26,.55) 0%, rgba(20,22,26,0) 18%),
+          linear-gradient(180deg, rgba(20,22,26,0) 35%, rgba(20,22,26,.78) 68%, var(--night) 100%);
+      }
+      .hero .wrap { position: relative; z-index: 2; padding-bottom: clamp(2.5rem, 7vh, 5rem); }
+      .eyebrow { text-shadow: 0 1px 10px rgba(10,11,13,.9), 0 0 2px rgba(10,11,13,.8); font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--straw); margin-bottom: 1rem; }
+      .hero h1 { font-size: clamp(4.2rem, 15vw, 10.5rem); line-height: .9; margin-left: -.04em; }
+      .lead { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.45; max-width: 36rem; margin: 1.4rem 0 1.8rem; color: var(--linen); }
+      .actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; gap: .55rem; text-decoration: none;
+        font-size: 1.1rem; line-height: 1; padding: .95rem 1.5rem; border-radius: 4px;
+        border: 1px solid var(--straw); color: var(--linen);
+        transition: background .2s ease, color .2s ease, border-color .2s ease;
+      }
+      .btn-main { background: var(--straw); color: #1a1508; border-color: var(--straw); }
+      .btn-main:hover { background: var(--straw-hi); border-color: var(--straw-hi); color: #1a1508; }
+      .btn-quiet:hover { background: rgba(201, 162, 74, .12); color: var(--linen); }
+      .btn svg { width: 1em; height: 1em; }
+      .facts { list-style: none; padding: 0; margin: 1.8rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--linen-dim); font-size: 1rem; }
+      .facts li { display: flex; align-items: center; gap: .5rem; }
+      .facts li::before { content: ''; width: 5px; height: 5px; background: var(--straw); transform: rotate(45deg); flex: none; }
+      .credit { position: absolute; right: var(--gutter); bottom: 1rem; z-index: 2; margin: 0; font-size: .8rem; color: var(--ash); font-style: italic; max-width: 16rem; text-align: right; }
+
+      /* ── sections ──────────────────────────────────── */
+      section { padding: clamp(4rem, 10vw, 7.5rem) 0 0; }
+      .head { max-width: 40rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+      .head .tag { display: block; margin-bottom: .9rem; color: var(--straw); }
+      h2 { font-size: clamp(2.3rem, 5.2vw, 3.8rem); margin-bottom: 1.2rem; }
+      .head p { color: var(--linen-dim); font-size: 1.2rem; }
+
+      /* encounters: picture and words side by side, alternating */
+      .scenes { display: grid; gap: clamp(3rem, 7vw, 5.5rem); }
+      .scene { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+      .scene:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+      .scene:nth-child(even) figure { order: 2; }
+      .scene figure { margin: 0; }
+      .shot { border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: #0e0f12; aspect-ratio: 16 / 9; }
+      .shot img { width: 100%; height: 100%; object-fit: cover; }
+      .scene h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: .8rem; }
+      .scene p { color: var(--linen-dim); }
+      .scene .tag { display: block; margin-top: 1.2rem; }
+      .note { margin-top: clamp(2.5rem, 5vw, 3.5rem); font-size: 1rem; font-style: italic; color: var(--ash); max-width: 44rem; border-left: 2px solid var(--rule); padding-left: 1rem; }
+
+      /* ── the year ──────────────────────────────────── */
+      .year { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+      .ring { width: 100%; max-width: 600px; margin: 0 auto; overflow: visible; }
+      .ring text { font-family: var(--text); fill: var(--linen-dim); font-size: 14px; }
+      .ring .num { font-family: var(--display); font-size: 20px; fill: var(--ash); text-anchor: middle; dominant-baseline: central; transition: fill .25s ease; }
+      .ring .arc { fill: none; stroke-linecap: round; stroke-width: 9; transition: stroke-width .25s ease, opacity .25s ease; }
+      .ring .arc-1 { stroke: var(--straw); }
+      .ring .arc-2 { stroke: var(--ember); }
+      .ring .arc-3, .ring .arc-4, .ring .arc-5 { stroke: var(--ash); opacity: .55; stroke-dasharray: 2 9; stroke-width: 5; }
+      .ring.drawn .arc { animation: draw 1.4s cubic-bezier(.3,.7,.2,1) both; }
+      .ring.drawn .arc-2 { animation-delay: .35s; }
+      @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      .ring.ready .arc-1, .ring.ready .arc-2 { stroke-dasharray: 1; }
+      .ring [data-ch].on .arc { stroke-width: 14; opacity: 1; }
+      .ring [data-ch].on .arc-3, .ring [data-ch].on .arc-4, .ring [data-ch].on .arc-5 { stroke-width: 7; }
+      .ring [data-ch].on .num { fill: var(--linen); }
+      .ring .base { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+      .ring .tick { stroke: var(--rule); stroke-width: 1.5; }
+      .ring .fest circle { fill: var(--night); stroke: var(--linen-dim); stroke-width: 1.5; }
+      .ring .fest text { font-style: italic; }
+      .ring .sign path { stroke: var(--straw); stroke-width: 4; stroke-linecap: round; fill: none; }
+      .ring .centre { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; fill: var(--ash); text-anchor: middle; text-transform: uppercase; }
+      .chapters { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+      .chapters li {
+        display: grid; grid-template-columns: 2.2rem 1fr auto; gap: .2rem 1rem; align-items: baseline;
+        padding: 1.05rem .2rem; border-bottom: 1px solid var(--rule); cursor: default;
+        transition: background .2s ease;
+      }
+      .chapters li.on { background: var(--night-2); }
+      .chapters .n { font-family: var(--display); font-size: 1.5rem; color: var(--ash); }
+      .chapters h3 { font-size: 1.55rem; }
+      .chapters .when { grid-column: 2; color: var(--linen-dim); font-size: 1rem; }
+      .chapters .state { grid-column: 3; grid-row: 1; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ash); white-space: nowrap; }
+      .chapters [data-ch='1'] .n, .chapters [data-ch='1'] .state { color: var(--straw); }
+      .chapters [data-ch='2'] .n, .chapters [data-ch='2'] .state { color: var(--ember); }
+      .year-note { margin-top: 1.2rem; font-size: .95rem; color: var(--ash); font-style: italic; }
+
+      /* ── sources ───────────────────────────────────── */
+      .sources { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+      .counts { list-style: none; padding: 0; margin: 1.6rem 0 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+      .counts li { font-family: var(--mono); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--linen-dim); border: 1px solid var(--rule); border-radius: 3px; padding: .35rem .6rem; font-variant-numeric: normal; }
+      .counts b { color: var(--straw); font-weight: 400; margin-right: .3em; }
+      .counts .own b { color: var(--ash); }
+      .slips { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+      .slip { background: var(--night-2); border: 1px solid var(--rule); border-top: 3px solid var(--ember); border-radius: 4px; padding: 1.2rem 1.3rem 1.3rem; }
+      .slip .tag { display: block; margin-bottom: .7rem; }
+      .slip p { margin: 0; font-style: italic; color: var(--linen); font-size: 1.1rem; line-height: 1.5; }
+      .slip small { display: block; margin-top: .8rem; color: var(--ash); font-size: .9rem; }
+      .slips-head { grid-column: 1 / -1; margin: 0 0 .2rem; color: var(--linen-dim); }
+
+      /* ── chapter 2 ─────────────────────────────────── */
+      .velu { position: relative; }
+      .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+      .steps li { position: relative; padding: 2.2rem 1.4rem 0 0; }
+      .steps li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--rule); }
+      .steps li::after { content: ''; position: absolute; top: -5px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--night); border: 2px solid var(--ember); }
+      .steps .tag { display: block; margin-bottom: .5rem; color: var(--ember); }
+      .steps h3 { font-size: 1.6rem; margin-bottom: .6rem; }
+      .steps p { color: var(--linen-dim); font-size: 1.05rem; }
+      .steps small { display: block; font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; color: var(--ash); text-transform: uppercase; font-variant-numeric: normal; }
+      .release { margin-top: clamp(2rem, 5vw, 3rem); display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); color: var(--linen-dim); font-size: 1.05rem; }
+      .release strong { color: var(--linen); font-weight: 700; }
+
+      /* ── where it stands ───────────────────────────── */
+      .timeline { list-style: none; padding: 0; margin: 0; max-width: 48rem; }
+      .timeline li { display: grid; grid-template-columns: 12rem 1fr; gap: .3rem 2rem; padding: 1.3rem 0; border-top: 1px solid var(--rule); }
+      .timeline .tag { padding-top: .35rem; }
+      .timeline h3 { font-family: var(--text); font-weight: 700; font-size: 1.2rem; line-height: 1.35; margin-bottom: .3rem; }
+      .timeline p { margin: 0; color: var(--linen-dim); font-size: 1.05rem; }
+      .timeline .done .tag b { color: var(--straw); }
+      .timeline .now .tag b { color: var(--ember); }
+
+      /* ── people ────────────────────────────────────── */
+      .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin-bottom: 2rem; }
+      .person { border: 1px solid var(--rule); border-radius: 4px; padding: 1.4rem 1.4rem 1.2rem; }
+      .person h3 { font-size: 1.7rem; margin-bottom: .2rem; }
+      .person .tag { display: block; margin-bottom: .9rem; }
+      .person p { color: var(--linen-dim); font-size: 1.05rem; }
+      .contact { background: var(--night-2); border-radius: 4px; padding: 1.4rem; }
+      .contact p { margin: 0; }
+      .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+      .ai { font-size: 1rem; color: var(--linen-dim); }
+      .ai strong { color: var(--linen); }
+
+      /* ── footer ────────────────────────────────────── */
+      footer { margin-top: clamp(4rem, 10vw, 7rem); padding: 2.2rem 0 2.8rem; border-top: 1px solid var(--rule); color: var(--ash); font-size: .95rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+      footer nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+      footer a { color: var(--linen-dim); }
+
+      /* the hero settles in once, on load */
+      .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+      .rise-2 { animation-delay: .12s; } .rise-3 { animation-delay: .24s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .rise, .ring.drawn .arc { animation: none; }
+      }
+
+      /* ── narrow screens ────────────────────────────── */
+      @media (max-width: 900px) {
+        .scene, .scene:nth-child(even) { grid-template-columns: 1fr; }
+        .scene:nth-child(even) figure { order: 0; }
+        .year, .sources { grid-template-columns: 1fr; }
+        .ring { max-width: 440px; }
+        .steps { grid-template-columns: 1fr 1fr; row-gap: 2.4rem; }
+      }
+      @media (max-width: 600px) {
+        body { font-size: 1.0625rem; }
+        /* On a phone the picture is a band on top and the words sit on the
+           night below it, so nothing is read over the stone. */
+        .hero { display: block; min-height: 0; }
+        .hero picture { position: relative; display: block; height: 52svh; min-height: 300px; }
+        .hero picture img { object-position: 30% 35%; }
+        .hero::after {
+          height: 52svh; min-height: 300px; bottom: auto;
+          background:
+            linear-gradient(180deg, rgba(20,22,26,.55) 0%, rgba(20,22,26,0) 22%),
+            linear-gradient(180deg, rgba(20,22,26,0) 55%, var(--night) 100%);
+        }
+        .hero .wrap { margin-top: -4.2rem; padding-bottom: 1rem; }
+        .credit { display: none; }
+        .bar .play-top { display: none; }
+        .actions .btn { flex: 1 1 100%; justify-content: center; }
+        .slips, .two { grid-template-columns: 1fr; }
+        .steps { grid-template-columns: 1fr; row-gap: 0; }
+        .steps li { padding: 0 0 1.8rem 1.8rem; }
+        .steps li::before { top: 0; bottom: 0; left: 5px; right: auto; width: 1px; height: auto; }
+        .steps li::after { top: .35rem; }
+        .timeline li { grid-template-columns: 1fr; }
+        .chapters li { grid-template-columns: 2rem 1fr; }
+        .chapters .state { grid-column: 2; grid-row: auto; }
+        .ring text { font-size: 15px; }
+      }
+    </style>
+    <script defer src="https://stats.protu.lv/script.js" data-website-id="afd1fc0e-fdb6-4ff5-90c0-eecf5bbb879f"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="./" aria-label="Senciems">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#c9a24a" stroke-width="5" stroke-linecap="round" fill="none"><path d="M10 27 L35 7 M54 27 L29 7 M10 37 L35 57 M54 37 L29 57" /></g></svg>
+        <span>Senciems</span>
+      </a>
+      <nav>
+        <a class="chip play-top" href="../"><span lang="lv">Spēlēt</span><span lang="en">Play</span></a>
+        <button class="chip switch" type="button" data-to="en" lang="lv">English</button>
+        <button class="chip switch" type="button" data-to="lv" lang="en">Latviski</button>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <picture>
+          <source media="(max-width: 700px)" srcset="/par/img/kalns-1100.webp" />
+          <img src="/par/img/kalns-1920.webp" width="1920" height="1080" alt="" fetchpriority="high" />
+        </picture>
+        <div class="wrap">
+          <p class="eyebrow rise">
+            <span lang="lv">Pārlūka spēle par latviešu ticējumiem</span>
+            <span lang="en">A browser game of Latvian folk belief</span>
+          </p>
+          <h1 class="rise">Senciems</h1>
+          <p class="lead rise rise-2">
+            <span lang="lv">Viens gads Zemgales zemnieku ciemā 19.&nbsp;gadsimta 60.–70.&nbsp;gados. Katrā gadskārtas posmā tu satiec kādu no senajām varām un izlem, ko tai atstāt.</span>
+            <span lang="en">One year in a Zemgale farm village in the 1860s and 70s. In each season of the folk year you meet one of the old powers and decide what to leave it.</span>
+          </p>
+          <div class="actions rise rise-3">
+            <a class="btn btn-main" href="../">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
+              <span lang="lv">Spēlēt pirmo nodaļu</span><span lang="en">Play chapter one</span>
+            </a>
+            <a class="btn btn-quiet" href="../avoti/">
+              <span lang="lv">Avoti</span><span lang="en">Sources</span>
+            </a>
+          </div>
+          <ul class="facts rise rise-3">
+            <li><span lang="lv">Ap 15 minūtēm</span><span lang="en">About 15 minutes</span></li>
+            <li><span lang="lv">Latviski un angliski</span><span lang="en">Latvian and English</span></li>
+            <li><span lang="lv">Datorā un telefonā</span><span lang="en">Computer or phone</span></li>
+            <li><span lang="lv">Bez maksas, bez reģistrācijas</span><span lang="en">Free, no sign-up</span></li>
+          </ul>
+        </div>
+        <p class="credit">
+          <span lang="lv">Spēles titulattēls (prototips, tapis ar MI rīku palīdzību)</span>
+          <span lang="en">The game’s title image (prototype, made with AI tools)</span>
+        </p>
+      </div>
+
+      <!-- Chapter one: what the player actually does -->
+      <section id="pirma-nodala">
+        <div class="wrap">
+          <div class="head">
+            <span class="tag"><span lang="lv">1. nodaļa · Rudzu laiks</span><span lang="en">Chapter 1 · Rudzu laiks, the rye harvest</span></span>
+            <h2><span lang="lv">Ticējumu nevis izlasa, bet izdara</span><span lang="en">You don’t read a belief. You do it.</span></h2>
+            <p>
+              <span lang="lv">Pirmā nodaļa ir publicēta un spēlējama. Tajā ir ciems, divas sastapšanās un to sekas. Ko spēlētājs atstāj vai paņem, to ciems pēc tam atceras.</span>
+              <span lang="en">Chapter one is live and playable: a village, two encounters and what follows from them. What the player leaves or takes, the village remembers.</span>
+            </p>
+          </div>
+
+          <div class="scenes">
+            <article class="scene">
+              <figure class="shot">
+                <img src="/par/img/lauks-1200.webp" srcset="/par/img/lauks-720.webp 720w, /par/img/lauks-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 56vw" width="1200" height="674" loading="lazy"
+                  alt="Spēles aina: puspļauts rudzu lauks ar statiņiem, kūļu skaitītājs augšā un viena divvārpa, kas vēl stāv." />
+              </figure>
+              <div>
+                <h3><span lang="lv">Jumis rudzu laukā</span><span lang="en">Jumis in the rye</span></h3>
+                <p>
+                  <span lang="lv">Tu pļauj rudzus, un vienā stiebrā aug divas vārpas. Tas ir Jumis. Vārpas var sasiet mezglā un atstāt laukā, var izraut un nest mājās uz klēti, var nopļaut kopā ar visu. Pirmie divi ceļi ir pierakstīti ticējumos; trešais spēlē maksā maizi.</span>
+                  <span lang="en">You cut the rye, and one stalk carries two ears. That is Jumis. You can tie the ears in a knot and leave them standing, pull the stalk up and carry it home to the granary, or cut it down with the rest. The first two are recorded customs; the third costs you bread.</span>
+                </p>
+                <span class="tag">Šmits <b>11992</b>, <b>11998</b> · LD <b>28543</b></span>
+              </div>
+            </article>
+
+            <article class="scene">
+              <figure class="shot">
+                <img src="/par/img/purvs-1200.webp" srcset="/par/img/purvs-720.webp 720w, /par/img/purvs-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 56vw" width="1200" height="674" loading="lazy"
+                  alt="Spēles aina: krēsla purvā, velns sēž pie salauztas laipas un uzdod mīklu ar trim atbilžu variantiem." />
+              </figure>
+              <div>
+                <h3><span lang="lv">Velns pie purva</span><span lang="en">The devil at the bog</span></h3>
+                <p>
+                  <span lang="lv">Krēslā laipa pār purvu ir salauzta. Maldugunis vilina nost no ceļa, un velns sola uzcelt tiltu vienā naktī, ja tu atminēsi viņa mīklas. Mīklas ir īstas, no latviešu tautas mīklu krājuma, un velnu, kā teikās, var pārspēt ar gudrību.</span>
+                  <span lang="en">At dusk the causeway over the bog is broken. A bog light tries to lead you off the path, and the devil offers to build a bridge in one night if you can answer his riddles. The riddles are real, from the Latvian folk riddle collection, and as in the legends the devil can be outwitted.</span>
+                </p>
+                <span class="tag"><span lang="lv">Mīklas</span><span lang="en">Riddles</span> · <span lang="lv">teikas</span><span lang="en">legends</span> · LD <b>28994</b></span>
+              </div>
+            </article>
+
+            <article class="scene">
+              <figure class="shot">
+                <img src="/par/img/ciems-1200.webp" srcset="/par/img/ciems-720.webp 720w, /par/img/ciems-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 56vw" width="1200" height="674" loading="lazy"
+                  alt="Spēles aina: ciems no augšas, vidū akmens, kreisajā pusē Annas mātes portrets un uzdevuma rinda." />
+              </figure>
+              <div>
+                <h3><span lang="lv">Ciems atceras</span><span lang="en">The village remembers</span></h3>
+                <p>
+                  <span lang="lv">Ciemā ir divi tukšumi: klēts bez jumta un salauzts tilts. Katra sastapšanās vienu no tiem aizpilda, un cik labi, to redz, tiklīdz atgriezies. Annas māte izkuļ tavu vezumu, un uz galda nonāk tik maizes, cik tu esi pelnījis.</span>
+                  <span lang="en">The village has two gaps: a granary with no roof and a broken bridge. Each encounter fills one of them, and how well shows the moment you walk back in. Old Anna threshes your cart, and the table gets as much bread as you earned.</span>
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <p class="note">
+            <span lang="lv">Pirmā nodaļa ir prototips: tās attēli un teksta melnraksti tapuši ar MI rīku palīdzību. Folklora nav ģenerēta. Katrs ticējums, tautasdziesma un mīkla ir citēta no pieraksta.</span>
+            <span lang="en">Chapter one is a prototype: its images and draft text were made with the help of AI tools. The folklore is not generated. Every belief, song and riddle is quoted from a record.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- The year: the shape of the whole game -->
+      <section id="gads">
+        <div class="wrap">
+          <div class="year">
+            <svg class="ring" viewBox="2 12 416 376" role="img" aria-labelledby="ring-t">
+              <title id="ring-t">Gadskārta ar piecām spēles nodaļām. Augšā vasaras saulgrieži, apakšā ziemas saulgrieži.</title>
+              <circle class="base" cx="200" cy="200" r="148" />
+              <g aria-hidden="true">
+                <path class="tick" d="M179.3 340.5L177.5 352.4M110.7 310.4L103.2 319.7M69.7 256.5L58.7 261.2M59.1 182.3L47.2 180.8M86.2 115.1L76.6 107.9M145.2 69L140.6 57.9M217.1 59L218.5 47.1M286.4 87.3L293.7 77.8M331.7 146.9L342.8 142.4M340.7 218.9L352.6 220.5M311.6 287.9L321 295.3M253.6 331.5L258.2 342.6" />
+              </g>
+              <g data-ch="1"><path class="arc arc-1" pathLength="1" d="M252.3 61.6A148 148 0 0 1 336.3 142.3" /><text class="num" x="281.8" y="115">1</text></g>
+              <g data-ch="2"><path class="arc arc-2" pathLength="1" d="M347.3 214.6A148 148 0 0 1 300.8 308.4" /><text class="num" x="305.7" y="252.4">2</text></g>
+              <g data-ch="3"><path class="arc arc-3" d="M269.7 330.5A148 148 0 0 1 90.3 299.3" /><text class="num" x="179.8" y="316.3">3</text></g>
+              <g data-ch="4"><path class="arc arc-4" d="M74.9 279.1A148 148 0 0 1 70.4 128.6" /><text class="num" x="82.1" y="203.6">4</text></g>
+              <g data-ch="5"><path class="arc arc-5" d="M142.9 63.4A148 148 0 0 1 200 52" /><text class="num" x="176.8" y="84.3">5</text></g>
+              <g class="fest">
+                <circle cx="200" cy="52" r="4.5" /><text x="200" y="30" text-anchor="middle">Jāņi</text>
+                <circle cx="347.3" cy="214.6" r="4.5" /><text x="362" y="220">Miķeļi</text>
+                <circle cx="300.8" cy="308.4" r="4.5" /><text x="312" y="330">Mārtiņi</text>
+                <circle cx="198.7" cy="348" r="4.5" /><text x="198.5" y="374" text-anchor="middle">Ziemassvētki</text>
+                <circle cx="90.3" cy="299.3" r="4.5" /><text x="80" y="322" text-anchor="end">Meteņi</text>
+                <circle cx="70.4" cy="128.6" r="4.5" /><text x="58" y="120" text-anchor="end">Jurģi</text>
+              </g>
+              <g class="sign" transform="translate(178 160) scale(.69)" aria-hidden="true"><path d="M10 27 L35 7 M54 27 L29 7 M10 37 L35 57 M54 37 L29 57" /></g>
+              <text class="centre" x="200" y="230"><tspan lang="lv">Viens gads</tspan><tspan lang="en">One year</tspan></text>
+            </svg>
+
+            <div>
+              <div class="head">
+                <span class="tag"><span lang="lv">Visa spēle</span><span lang="en">The whole game</span></span>
+                <h2><span lang="lv">Viens gads, piecas nodaļas</span><span lang="en">One year, five chapters</span></h2>
+                <p>
+                  <span lang="lv">Spēle iet cauri gadskārtai no rudzu pļaujas līdz Jāņu naktij. Katrai nodaļai ir savi svētki, savs darbs un savas varas, ar ko jārēķinās.</span>
+                  <span lang="en">The game follows the folk year from the rye harvest to Midsummer night. Each chapter has its own feast days, its own work and its own powers to reckon with.</span>
+                </p>
+              </div>
+              <ol class="chapters">
+                <li data-ch="1" tabindex="0">
+                  <span class="n">1</span><h3>Rudzu laiks</h3>
+                  <span class="when"><span lang="lv">Jūlijs–augusts · Jumis un purva velns</span><span lang="en">July–August · Jumis and the bog devil</span></span>
+                  <span class="state"><span lang="lv">Spēlējama</span><span lang="en">Playable</span></span>
+                </li>
+                <li data-ch="2" tabindex="0">
+                  <span class="n">2</span><h3>Veļu laiks</h3>
+                  <span class="when"><span lang="lv">Miķeļi → Mārtiņi · veļi un rijas gars</span><span lang="en">Michaelmas → Martinmas · the dead and the spirit of the drying barn</span></span>
+                  <span class="state"><span lang="lv">Top</span><span lang="en">In the making</span></span>
+                </li>
+                <li data-ch="3" tabindex="0">
+                  <span class="n">3</span><h3>Ziemas laiks</h3>
+                  <span class="when"><span lang="lv">Katrīnas → Meteņi · zīmes un dziesmas</span><span lang="en">St Catherine’s → Shrovetide · omens and songs</span></span>
+                  <span class="state"><span lang="lv">Iecere</span><span lang="en">Planned</span></span>
+                </li>
+                <li data-ch="4" tabindex="0">
+                  <span class="n">4</span><h3>Pavasaris</h3>
+                  <span class="when"><span lang="lv">Līdz Jurģiem · solījumi un sargāšana</span><span lang="en">Up to St George’s Day · promises and protection</span></span>
+                  <span class="state"><span lang="lv">Iecere</span><span lang="en">Planned</span></span>
+                </li>
+                <li data-ch="5" tabindex="0">
+                  <span class="n">5</span><h3>Jāņi</h3>
+                  <span class="when"><span lang="lv">Jūnijs · nomodā līdz rītam, uguns jāuztur</span><span lang="en">June · stay awake, keep the fire going</span></span>
+                  <span class="state"><span lang="lv">Iecere</span><span lang="en">Planned</span></span>
+                </li>
+              </ol>
+              <p class="year-note">
+                <span lang="lv">Riņķī augšā ir vasaras saulgrieži, apakšā ziemas saulgrieži, un gads iet pulksteņrādītāja virzienā.</span>
+                <span lang="en">On the ring, midsummer is at the top and midwinter at the bottom; the year runs clockwise.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sources: the discipline behind it -->
+      <section id="avoti">
+        <div class="wrap">
+          <div class="sources">
+            <div>
+              <div class="head" style="margin-bottom:0">
+                <span class="tag"><span lang="lv">Avoti</span><span lang="en">Sources</span></span>
+                <h2><span lang="lv">Katram ticējumam ir avots</span><span lang="en">Every belief has a source</span></h2>
+                <p>
+                  <span lang="lv">Ko spēle rāda kā tradīciju, tas ir citēts no pieraksta: P.&nbsp;Šmita «Latviešu tautas ticējumi», «Latvju dainas», teiku un mīklu krājumi. Ko esmu izdomājis pats, tas sadaļā «Avoti» nosaukts par spēles izdomājumu.</span>
+                  <span lang="en">Whatever the game presents as tradition is quoted from a record: P.&nbsp;Šmits’ «Latvian Folk Beliefs», the «Latvju dainas» folk songs, collections of legends and riddles. What I made up myself is marked as the game’s own on the Sources page.</span>
+                </p>
+                <p>
+                  <span lang="lv">Avotu disciplīna ir iebūvēta kodā: automātisks tests neļauj publicēt spēli, ja kāda citāta teksts vairs nesakrīt ar avotu.</span>
+                  <span lang="en">The rule is built into the code: an automated test stops the game from being published if a quote no longer matches its source.</span>
+                </p>
+              </div>
+              <ul class="counts" aria-label="Pirmās nodaļas avoti">
+                <li><b><!--PAR:ticejums--></b><span lang="lv">ticējumi</span><span lang="en">beliefs</span></li>
+                <li><b><!--PAR:daina--></b><span lang="lv">tautasdziesmas</span><span lang="en">folk songs</span></li>
+                <li><b><!--PAR:teika--></b><span lang="lv">teikas</span><span lang="en">legends</span></li>
+                <li><b><!--PAR:mikla--></b><span lang="lv">mīklas</span><span lang="en">riddles</span></li>
+                <li class="own"><b><!--PAR:own--></b><span lang="lv">spēles izdomājumi</span><span lang="en">the game’s own</span></li>
+              </ul>
+              <a class="btn btn-quiet" href="../avoti/"><span lang="lv">Visi avoti</span><span lang="en">All sources</span></a>
+            </div>
+            <figure class="shot" style="margin:0">
+              <img src="/par/img/gramata-1200.webp" srcset="/par/img/gramata-720.webp 720w, /par/img/gramata-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 50vw" width="1200" height="674"
+                alt="Spēles ticējumu grāmata: kreisajā lapā atrasto ticējumu saraksts, labajā ticējums par Jumi ar atsauci uz Šmita krājumu." />
+            </figure>
+          </div>
+
+          <div class="slips">
+            <p class="slips-head">
+              <span lang="lv">Otrās nodaļas centrā būs Zemgalē pierakstītas paražas:</span>
+              <span lang="en">Chapter two is built on customs recorded in Zemgale:</span>
+            </p>
+            <div class="slip">
+              <span class="tag">Šmits <b>32542</b> · Vecumnieki · 1891</span>
+              <p>
+                <span lang="lv">Mārtiņu vakarā veļus aicina uz mielastu rijā un lūdz svētību. Ja ēdiens paliek neaizskarts, jaunajā gadā svētības nebūs.</span>
+                <span lang="en">On Martinmas eve the dead are invited to a feast in the drying barn and asked for a blessing. If the food stays untouched, there will be no blessing in the new year.</span>
+              </p>
+              <small><span lang="lv">Pārstāsts. Pieraksts: J. Ziķēns.</span><span lang="en">Paraphrase. Recorded by J. Ziķēns.</span></small>
+            </div>
+            <div class="slip">
+              <span class="tag">Šmits <b>32546</b> · Rundāle</span>
+              <p>
+                <span lang="lv">Veļu laikā ēdienu vispirms nes mājas dieviem, arī kūlējam jeb Rijas dievam, kas dzīvo uz rijas krāsns vai aiz tās.</span>
+                <span lang="en">In the time of the dead, food is first offered to the household gods, among them the thresher, the god of the drying barn, who lives on or behind the barn’s oven.</span>
+              </p>
+              <small><span lang="lv">Pārstāsts. Pieraksts: J. Bēdulis.</span><span lang="en">Paraphrase. Recorded by J. Bēdulis.</span></small>
+            </div>
+            <p class="slips-head" style="margin-top:.6rem">
+              <a href="../avoti/#velu-laiks"><span lang="lv">Visi otrās nodaļas pieraksti ar vietu un vācēju</span><span lang="en">Every chapter two record, with place and collector</span></a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter two -->
+      <section id="velu-laiks" class="velu">
+        <div class="wrap">
+          <div class="head">
+            <span class="tag" style="color:var(--ember)"><span lang="lv">2. nodaļa · top</span><span lang="en">Chapter 2 · in the making</span></span>
+            <h2>Veļu laiks</h2>
+            <p>
+              <span lang="lv">Rudens no Miķeļiem līdz Mārtiņiem. Labība ir zem jumta, rija kurinās, un vakaros jābūt klusiem, jo mājās nāk veļi. Spēlētājs sauc mirušos vārdā, klāj viņiem galdu un no rīta izvada.</span>
+              <span lang="en">Autumn, from Michaelmas to Martinmas. The grain is under the roof, the drying barn is fired, and the evenings must be quiet, because the dead come home. The player calls the dead by name, lays the table for them and sends them off in the morning.</span>
+            </p>
+          </div>
+          <ol class="steps">
+            <li>
+              <span class="tag"><span lang="lv">1. aina</span><span lang="en">Scene 1</span></span>
+              <h3>Miķeļi</h3>
+              <p><span lang="lv">Ražas svētki. Saimnieks sēž galda galā ar vārpu vainagu, un pirmais kumoss nonāk zem galda Jumim.</span><span lang="en">The harvest feast. The master sits at the head of the table in a wreath of ears, and the first bite goes under the table for Jumis.</span></p>
+              <small>Šmits 11995</small>
+            </li>
+            <li>
+              <span class="tag"><span lang="lv">2. aina</span><span lang="en">Scene 2</span></span>
+              <h3><span lang="lv">Rija</span><span lang="en">The drying barn</span></h3>
+              <p><span lang="lv">Rijas kurināšana un kūlējs jeb Rijas dievs aiz krāsns, kam pienākas sava daļa.</span><span lang="en">Firing the drying barn, and the thresher god behind the oven, who is owed his share.</span></p>
+              <small>Šmits 32546 · Rundāle</small>
+            </li>
+            <li>
+              <span class="tag"><span lang="lv">3. aina</span><span lang="en">Scene 3</span></span>
+              <h3><span lang="lv">Veļu mielasts</span><span lang="en">The feast of the dead</span></h3>
+              <p><span lang="lv">Galds mirušajiem. Katrs jāsauc vārdā, un kam pie galda kura vieta, tas spēlētājam jāatmin pēc pazīmēm.</span><span lang="en">A table for the dead. Each must be called by name, and the player works out from small signs whose place is whose.</span></p>
+              <small>Šmits 32512, 32542</small>
+            </li>
+            <li>
+              <span class="tag"><span lang="lv">4. aina</span><span lang="en">Scene 4</span></span>
+              <h3>Mārtiņi</h3>
+              <p><span lang="lv">Veļus izvada pa ceļu, ne pāri laukiem. Veļu laiks beidzas, un sākas ziema.</span><span lang="en">The dead are sent off along the road, not across the fields. The time of the dead ends and winter begins.</span></p>
+              <small>Šmits 32521, 32509</small>
+            </li>
+          </ol>
+          <div class="release">
+            <span><strong><span lang="lv">Ap 25 minūtēm</span><span lang="en">About 25 minutes</span></strong></span>
+            <span><span lang="lv">Latviski un angliski</span><span lang="en">Latvian and English</span></span>
+            <span><span lang="lv">Darba lapa skolotājiem</span><span lang="en">A worksheet for teachers</span></span>
+            <span><span lang="lv">Plānotais iznākšanas laiks: <strong>2027. gada 10. novembris, Mārtiņi</strong></span><span lang="en">Planned release: <strong>10 November 2027, Martinmas</strong></span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Where it stands, honestly -->
+      <section id="gaita">
+        <div class="wrap">
+          <div class="head">
+            <span class="tag"><span lang="lv">Gaita</span><span lang="en">Progress</span></span>
+            <h2><span lang="lv">Kur projekts ir tagad</span><span lang="en">Where the project stands</span></h2>
+          </div>
+          <ol class="timeline">
+            <li class="done">
+              <span class="tag"><b>●</b> <span lang="lv">2026, sept.–okt.</span><span lang="en">Sep–Oct 2026</span></span>
+              <div>
+                <h3><span lang="lv">Pirmā nodaļa publicēta un izmēģināta</span><span lang="en">Chapter one published and playtested</span></h3>
+                <p><span lang="lv">Divi izmēģinājumi ģimenē, telefonā un datorā. Pēc tiem pārstrādāju vadību skārienekrānam un pirms katras sastapšanās pievienoju īsu skaidrojumu, jo spēlētāji nezināja, kas ir Jumis un kāpēc viņam kaut kas jāatstāj.</span><span lang="en">Two playtests within the family, on phone and computer. After them I reworked the touch controls and added a short explanation before each encounter, because players didn’t know who Jumis was or why he should be left anything.</span></p>
+              </div>
+            </li>
+            <li class="now">
+              <span class="tag"><b>●</b> <span lang="lv">2026, dec. – 2027, janv.</span><span lang="en">Dec 2026 – Jan 2027</span></span>
+              <div>
+                <h3><span lang="lv">Pirmie spēlētāji ārpus ģimenes</span><span lang="en">First players outside the family</span></h3>
+                <p><span lang="lv">Izmēģinājums skolas klasē un tiešsaistē, anonīma anketa spēles beigās. Otrās nodaļas avotu saraksts gatavs konsultācijai ar folkloristiem.</span><span lang="en">A classroom playtest and an online one, with an anonymous form at the end of the game. The chapter two source list is ready for a folklorist to review.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="tag"><b>○</b> <span lang="lv">2027, apr.–okt.</span><span lang="en">Apr–Oct 2027</span></span>
+              <div>
+                <h3><span lang="lv">Otrās nodaļas izstrāde</span><span lang="en">Making chapter two</span></h3>
+                <p><span lang="lv">Avotu pārbaude, scenārijs un teksts, četras ainas, izmēģinājumi ar spēlētājiem trīs kārtās, arī divās skolas klasēs.</span><span lang="en">Checking sources, script and text, four scenes, three rounds of playtests including two school classes.</span></p>
+              </div>
+            </li>
+            <li>
+              <span class="tag"><b>○</b> <span lang="lv">2027, 10. nov.</span><span lang="en">10 Nov 2027</span></span>
+              <div>
+                <h3><span lang="lv">«Veļu laiks» iznāk</span><span lang="en">«Veļu laiks» comes out</span></h3>
+                <p><span lang="lv">Mārtiņos, bez maksas, šajā pašā adresē, kopā ar darba lapu skolotājiem.</span><span lang="en">On Martinmas, free, at this same address, with a worksheet for teachers.</span></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Who -->
+      <section id="autori">
+        <div class="wrap">
+          <div class="head">
+            <span class="tag"><span lang="lv">Kas to veido</span><span lang="en">Who makes it</span></span>
+            <h2><span lang="lv">No Jelgavas novada</span><span lang="en">Made in Jelgava county</span></h2>
+          </div>
+          <div class="people">
+            <div class="person">
+              <h3>Valdis Viška</h3>
+              <span class="tag"><span lang="lv">Spēles autors</span><span lang="en">Author</span></span>
+              <p><span lang="lv">Avotu izpēte, scenārijs un teksts, spēles dizains un programmēšana. Studējis datorspēļu dizainu, strādājis par Unity/C# programmētāju pie zinātnes centra VIZIUM interaktīvajiem eksponātiem.</span><span lang="en">Source research, script and text, game design and programming. Studied game design and worked as a Unity/C# developer on interactive exhibits for the VIZIUM science centre.</span></p>
+              <p style="margin:0"><a href="https://valdis.protu.lv/">valdis.protu.lv</a></p>
+            </div>
+            <!--
+              Anda Viška: turn this card on once she has said yes to being named
+              (plan task A12). Remove the comment markers around it.
+            <div class="person">
+              <h3>Anda Viška</h3>
+              <span class="tag"><span lang="lv">Māksliniece</span><span lang="en">Artist</span></span>
+              <p><span lang="lv">Glezno otrās nodaļas ainas.</span><span lang="en">Paints the scenes of chapter two.</span></p>
+              <p style="margin:0"><a href="https://anda.protu.lv/">anda.protu.lv</a></p>
+            </div>
+            -->
+          </div>
+          <div class="two">
+            <p class="ai">
+              <span lang="lv"><strong>Par MI rīkiem.</strong> Pirmā nodaļa ir prototips: tās attēli un teksta melnraksti tapuši ar MI rīku palīdzību. Otrās nodaļas tekstu rakstu pats. MI izmantoju kā palīgrīku programmēšanā. Folkloras saturs netiek ģenerēts: tas tiek citēts no avotiem.</span>
+              <span lang="en"><strong>On AI tools.</strong> Chapter one is a prototype: its images and draft text were made with the help of AI tools. I write the text of chapter two myself. I use AI as a helper for programming. No folklore is generated: it is quoted from the sources.</span>
+            </p>
+            <div class="contact">
+              <p>
+                <span lang="lv">Skolotājs, kas gribētu izmēģināt spēli klasē, vai folklorists, kas pamanījis kļūdu kādā avotā? Rakstiet:</span>
+                <span lang="en">A teacher who would like to try the game with a class, or a folklorist who spotted a mistake in a source? Write to</span>
+                <a href="mailto:valdis@protu.lv">valdis@protu.lv</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span><span lang="lv">«Senciems» ir bez maksas, bez reklāmām un bez reģistrācijas.</span><span lang="en">Senciems is free, with no ads and no sign-up.</span></span>
+        <nav>
+          <a href="../"><span lang="lv">Spēle</span><span lang="en">The game</span></a>
+          <a href="../avoti/"><span lang="lv">Avoti</span><span lang="en">Sources</span></a>
+          <a href="https://protu.lv/">protu.lv</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Language: ?lang=en for a link to the English, then the reader's own
+        // last choice (shared with the game and the Sources page), then Latvian.
+        var KEY = 'vecasvaras.lang';
+        var root = document.documentElement;
+        function show(lang) {
+          root.lang = lang;
+          document.title = lang === 'en' ? 'About the game — Senciems' : 'Par spēli — Senciems';
+        }
+        var asked = (location.search.match(/[?&]lang=(lv|en)/) || [])[1];
+        var stored = null;
+        try { stored = localStorage.getItem(KEY); } catch (e) {}
+        show(asked || (stored === 'lv' || stored === 'en' ? stored : 'lv'));
+        document.addEventListener('click', function (ev) {
+          var b = ev.target.closest && ev.target.closest('.switch');
+          if (!b) return;
+          var to = b.getAttribute('data-to');
+          show(to);
+          try { localStorage.setItem(KEY, to); } catch (e) {}
+          var other = document.querySelector('.switch[data-to="' + (to === 'en' ? 'lv' : 'en') + '"]');
+          if (other) other.focus();
+        });
+
+        // The ring and the chapter list point at each other.
+        var ring = document.querySelector('.ring');
+        function mark(ch, on) {
+          document.querySelectorAll('[data-ch="' + ch + '"]').forEach(function (el) {
+            el.classList.toggle('on', on);
+          });
+        }
+        document.querySelectorAll('[data-ch]').forEach(function (el) {
+          var ch = el.getAttribute('data-ch');
+          ['mouseenter', 'focus'].forEach(function (e) { el.addEventListener(e, function () { mark(ch, true); }); });
+          ['mouseleave', 'blur'].forEach(function (e) { el.addEventListener(e, function () { mark(ch, false); }); });
+        });
+
+        // The two real chapters draw themselves in once, when the ring is seen.
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (ring && !still && 'IntersectionObserver' in window) {
+          ring.classList.add('ready');
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { ring.classList.add('drawn'); io.disconnect(); }
+            });
+          }, { threshold: 0.4 });
+          io.observe(ring);
+        }
+      })();
+    </script>
+  </body>
+</html>
