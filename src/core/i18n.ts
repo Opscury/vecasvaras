@@ -79,6 +79,24 @@ export function personalise(text: string, who: Persona = persona()): string {
 
 const STORAGE_KEY = 'vecasvaras.lang';
 
+/**
+ * First visit: Latvian if the browser lists Latvian anywhere, or if the
+ * machine's clock is set to Riga — a school PC in Latvia very often has an
+ * English browser, and a pupil there should not meet the game in English.
+ * English everywhere else.
+ */
+function guessLang(): Lang {
+  if (typeof navigator === 'undefined') return 'lv';
+  const langs = [...(navigator.languages ?? []), navigator.language ?? ''];
+  if (langs.some((l) => l.toLowerCase().startsWith('lv'))) return 'lv';
+  try {
+    if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Riga') return 'lv';
+  } catch {
+    /* no Intl: fall through */
+  }
+  return 'en';
+}
+
 type Listener = (lang: Lang) => void;
 
 class I18n {
@@ -92,12 +110,20 @@ class I18n {
     } catch {
       /* private browsing — fall through to the default */
     }
-    if (stored === 'lv' || stored === 'en') {
+    // `?lang=lv` in a link wins and is remembered: a teacher can hand out one
+    // address and every pupil's screen opens in Latvian.
+    const asked = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('lang') : null;
+    if (asked === 'lv' || asked === 'en') {
+      this._lang = asked;
+      try {
+        localStorage.setItem(STORAGE_KEY, asked);
+      } catch {
+        /* best effort */
+      }
+    } else if (stored === 'lv' || stored === 'en') {
       this._lang = stored;
     } else {
-      // First visit: guess from the browser, default to Latvian.
-      const nav = typeof navigator !== 'undefined' ? navigator.language : '';
-      this._lang = nav.toLowerCase().startsWith('lv') ? 'lv' : 'en';
+      this._lang = guessLang();
     }
   }
 
