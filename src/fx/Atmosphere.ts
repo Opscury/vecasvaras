@@ -29,7 +29,7 @@ export class Atmosphere {
 
   constructor(scene: Phaser.Scene) {
     this.scene = scene;
-    if (!flags.fx) return;
+    if (!(flags.fx && !flags.lite)) return;
     ensureFxTextures(scene);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.destroy());
   }
@@ -46,7 +46,7 @@ export class Atmosphere {
     target: Phaser.GameObjects.Image | Phaser.GameObjects.Container,
     opts: { scale?: number; duration?: number; x?: number; y?: number } = {},
   ): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const { scale = 1.045, duration = 30000, x = 0, y = 0 } = opts;
     const sx = target.scaleX;
     const sy = target.scaleY;
@@ -86,7 +86,7 @@ export class Atmosphere {
     layers?: number;
     depth?: number;
   }): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const {
       band,
       height = 340,
@@ -162,7 +162,7 @@ export class Atmosphere {
     depth?: number;
     band?: [number, number];
   } = {}): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const {
       tint = 0xfff3d6,
       count = 26,
@@ -217,7 +217,7 @@ export class Atmosphere {
     y: number,
     opts: { scale?: number; tint?: number; rate?: number } = {},
   ): { setLevel: (level: 0 | 1 | 2 | 3) => void } | null {
-    if (!flags.fx) return null;
+    if (!(flags.fx && !flags.lite)) return null;
     const { scale = 0.5, tint = 0xcfd4d6, rate = 620 } = opts;
 
     const em = this.scene.add.particles(x, y, 'fx-blob', {
@@ -259,7 +259,7 @@ export class Atmosphere {
    * their eye, not that the sky is busy.
    */
   birds(opts: { band?: [number, number]; every?: [number, number]; tint?: number } = {}): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const { band = [0.08, 0.3], every = [7000, 16000], tint = 0x2a2f33 } = opts;
     const scene = this.scene;
 
@@ -318,7 +318,7 @@ export class Atmosphere {
    * where to go.
    */
   wisps(opts: { count?: number; band?: [number, number]; tint?: number } = {}): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const { count = 5, band = [0.42, 0.72], tint = 0xffcf7a } = opts;
     const scene = this.scene;
 
@@ -373,7 +373,7 @@ export class Atmosphere {
    * you cannot see. Very low amplitude; it should never be catchable.
    */
   breathe(opts: { amount?: number; duration?: number; tint?: number } = {}): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const { amount = 0.07, duration = 21000, tint = 0x0d1014 } = opts;
     const veil = this.scene.add
       .rectangle(Layout.width / 2, Layout.height / 2, Layout.width, Layout.height, tint, amount)
@@ -399,7 +399,7 @@ export class Atmosphere {
    * answers before the player does.
    */
   gust(strength = 9, duration = 2400): this {
-    if (!flags.fx) return this;
+    if (!(flags.fx && !flags.lite)) return this;
     const holder = { v: 0 };
     this.scene.tweens.add({
       targets: holder,

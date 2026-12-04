@@ -269,7 +269,7 @@ export class SettingsPage {
     let dragging = false;
     const at = (p: Phaser.Input.Pointer): number => {
       const m = card.getWorldTransformMatrix();
-      const local = m.applyInverse(p.x, p.y);
+      const local = m.applyInverse(p.worldX, p.worldY);
       return Phaser.Math.Clamp((local.x - x0) / trackW, 0, 1);
     };
     zone.on('pointerdown', (p: Phaser.Input.Pointer, _x: unknown, _y: unknown, ev: Phaser.Types.Input.EventData) => {

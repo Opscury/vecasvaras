@@ -13,6 +13,7 @@ import { JumisScene } from './scenes/JumisScene';
 import { VelnsScene } from './scenes/VelnsScene';
 import { OutroScene } from './scenes/OutroScene';
 import { StreamScene } from './scenes/StreamScene';
+import { attachQuality, bootWidth } from './core/quality';
 
 document.documentElement.lang = i18n.lang;
 
@@ -20,8 +21,9 @@ const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'game',
   backgroundColor: Palette.ink,
-  width: Layout.width,
-  height: Layout.height,
+  // Drawn at the size it is shown; the cameras zoom the 1920x1080 stage into it.
+  width: bootWidth(),
+  height: Math.round((bootWidth() * Layout.height) / Layout.width),
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,
@@ -30,10 +32,16 @@ const game = new Phaser.Game({
     antialias: true,
     roundPixels: false,
   },
+  // Phaser stops trusting frame times past 1/minFps and replays an old 16 ms
+  // delta instead, so below 5 fps (its default) the whole game clock slowed to a
+  // crawl: a card that waits 0.7 s before taking a tap waited ten. A slow PC
+  // should get choppy frames, not slow motion.
+  fps: { min: 2 },
   scene: [BootScene, TitleScene, IntroScene, VillageScene, JumisScene, VelnsScene, OutroScene, StreamScene],
 });
 
 audio.attach(game);
+attachQuality(game);
 
 // Where the browser allows it (an installed app, fullscreen), keep a phone
 // sideways. Everywhere else the call rejects, which is fine: the CSS gate in

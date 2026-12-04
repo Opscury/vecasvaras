@@ -152,11 +152,11 @@ export class LorePage {
     const guard = this.scene.add.zone(0, 0, BOOK.w, BOOK.h).setInteractive();
     guard.on('pointerdown', (p: Phaser.Input.Pointer, _x: unknown, _y: unknown, ev: Phaser.Types.Input.EventData) => {
       ev?.stopPropagation?.();
-      this.downX = p.x;
+      this.downX = p.worldX;
     });
     guard.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (this.downX === null) return;
-      const dx = p.x - this.downX;
+      const dx = p.worldX - this.downX;
       this.downX = null;
       if (Math.abs(dx) > 70) this.turn(dx < 0 ? 1 : -1);
     });

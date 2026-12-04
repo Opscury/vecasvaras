@@ -13,6 +13,11 @@ export const flags = {
   /** Ambient motion on or off. */
   fx: params.get('fx') !== 'off',
   /**
+   * Fog, motes and birds off, sound kept: set at boot when the browser is
+   * drawing on the CPU (see `quality.ts`), where each fog sheet costs a frame.
+   */
+  lite: false,
+  /**
    * Show folklore that has not been checked against a primary source yet —
    * an unverified verse card, an unmatched belief. Always on in development so
    * the gaps stay visible; off in a production build unless `?folklore=draft`
