@@ -213,10 +213,10 @@ export class TitleScene extends Phaser.Scene {
     const placeSample = padHit(sample, 220, 56);
     sample.on('pointerover', () => sample.setColor(Hex.ryeBright));
     sample.on('pointerout', () => sample.setColor(Hex.rye));
-    sample.on('pointerdown', () => goTo(this, 'Ch2Rija'));
+    sample.on('pointerdown', () => this.openSample());
     if (flags.chapterTwo && !sampleLinkUsed) {
       sampleLinkUsed = true;
-      this.time.delayedCall(300, () => goTo(this, 'Ch2Rija'));
+      this.time.delayedCall(300, () => this.openSample());
     }
 
     const targets = [title, rule, sub, start, sources, sample, ...(restart ? [restart] : [])];
@@ -236,6 +236,26 @@ export class TitleScene extends Phaser.Scene {
       placeSample();
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+  }
+
+  /**
+   * The chapter 2 sample. Anna calls the player by name there too, so a
+   * player who has not said who they are yet gets the same card Begin
+   * shows; without it every sample run was «Jānis».
+   */
+  private openSample(): void {
+    if (isLeaving(this)) return;
+    if (state.get().heroChosen) {
+      goTo(this, 'Ch2Rija');
+      return;
+    }
+    if (this.picking) return;
+    this.picking = true;
+    new HeroPick(
+      this,
+      () => goTo(this, 'Ch2Rija'),
+      () => (this.picking = false),
+    );
   }
 
   private begin(): void {
