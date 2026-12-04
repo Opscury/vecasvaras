@@ -71,9 +71,12 @@ const VELNS_POS = { x: 1330, y: 700 } as const;
  * The causeway out, read off bog.jpg: the painted boards from the near bank
  * towards him. It used to be three planks to be stepped on in the right order,
  * with two moss hummocks that dropped you back on the bank. Playtesting found
- * that a chore rather than a puzzle, so the walk is one tap now.
+ * that a chore rather than a puzzle, so the walk is one tap now. The tap area
+ * covers the boards all the way to the far end: told to walk out along it,
+ * players tap where they want to get to, and the far planks only said
+ * "Black water."
  */
-const CAUSEWAY = { x: 1010, y: 800, w: 380, h: 330 } as const;
+const CAUSEWAY = { x: 1040, y: 745, w: 500, h: 630 } as const;
 /** The two moss hummocks, where the bog lights hang. */
 const HUMMOCKS: readonly { x: number; y: number }[] = [
   { x: 470, y: 620 },

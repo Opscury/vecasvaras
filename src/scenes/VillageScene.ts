@@ -251,8 +251,11 @@ export class VillageScene extends Phaser.Scene {
     const offShown = state.onChange(() => this.rememberShown());
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, offShown);
 
-    // A player who has stopped gets the line said out loud, once.
-    this.lastTouch = this.time.now;
+    // A player who has stopped gets the line said out loud, once. The clock
+    // starts on the first frame: during create the scene clock still reads the
+    // time it stopped at on the last visit, so coming home from the bog after
+    // two minutes out there had Anna nag the moment the village faded in.
+    this.lastTouch = -1;
     const touched = () => {
       this.lastTouch = this.time.now;
     };
@@ -796,6 +799,10 @@ export class VillageScene extends Phaser.Scene {
    * `flash` would replace whatever that conversation was going to do next.
    */
   private nudge(): void {
+    if (this.lastTouch < 0) {
+      this.lastTouch = this.time.now;
+      return;
+    }
     if (this.time.now - this.lastTouch < NUDGE_MS) return;
     const step = currentStep();
     if (this.nudged === step) return;
