@@ -103,6 +103,10 @@
       #fs[data-on="true"] .exit { display: block; }
       /* Fades back once play has started, so it stops competing with the art. */
       #fs[data-idle="true"] { opacity: 0.28; }
+      /* A 16:9 phone in fullscreen leaves no gutter beside the canvas, and the
+         button sat on the goal line in the corner. There the system back
+         gesture leaves fullscreen anyway. */
+      #fs[data-on="true"][data-tight="true"] { display: none; }
     </style>
     <script defer src="https://stats.protu.lv/script.js" data-website-id="afd1fc0e-fdb6-4ff5-90c0-eecf5bbb879f"></script>
   </head>
@@ -164,9 +168,13 @@
 
         function sync() {
           btn.dataset.on = isOn() ? 'true' : 'false';
+          var w = window.innerWidth, h = window.innerHeight;
+          btn.dataset.tight = (w - Math.min(w, (h * 16) / 9)) / 2 < 58 ? 'true' : 'false';
         }
+        sync();
         document.addEventListener('fullscreenchange', sync);
         document.addEventListener('webkitfullscreenchange', sync);
+        window.addEventListener('resize', sync);
 
         // Obvious at first, then it gets out of the way.
         setTimeout(function () {
