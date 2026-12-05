@@ -309,6 +309,10 @@ farmstead, not against these):
   near the dark edge here.
 - **The chair** is a generic ladder-back; benches are right for the period, one chair pulled
   out is the plan's trace of the dead.
+- **Spoons stand upright in the bowls, and there is bread and a beer jug.** Those come from
+  Latin Jesuit reports from Latgale (Šmits 32517, 1598; 32518, 1606), which the sample no
+  longer shows (mock jury round 2, Dec 2026). The table should hold the Vecumnieki food
+  instead: pies and porridge with meat (32542), spoons lying, no candles.
 - The six objects are all there and readable: pipe, spindle, child's spoon, brass button,
   red ribbon, cracked mug. Keep them that readable at phone size.
 

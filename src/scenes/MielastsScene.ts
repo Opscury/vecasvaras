@@ -11,7 +11,7 @@ import { Painting } from '../ui/Painting';
 import { Atmosphere } from '../fx/Atmosphere';
 import { makeBlob } from '../fx/textures';
 import { fadeIn, goTo } from './transition';
-import { GoalLine, button, contentNote, heardSheet, locText, showCard, sourcesSheet } from './paraugsUi';
+import { GoalLine, button, contentNote, heardSheet, locText, ownMark, showCard, sourcesSheet } from './paraugsUi';
 
 /**
  * Chapter 2 sample, scene two — the feast of the dead (chapter plan, scene 3).
@@ -133,6 +133,7 @@ export class MielastsScene extends Phaser.Scene {
   private startPuzzle(): void {
     this.phase = 'puzzle';
     this.goal.set(paraugsUi.goal.table);
+    ownMark(this, Layout.width / 2, Layout.height * 0.56, paraugsUi.ownMarkTable);
     const { width } = Layout;
     const y = scaled(250);
     const gap = scaled(210);
@@ -367,6 +368,7 @@ export class MielastsScene extends Phaser.Scene {
     audio.play('sheaf', { volume: 0.3, rate: 0.8 });
     this.narration.say(feast.swept, () => {
       this.narration.hide();
+      ownMark(this, Layout.width / 2, Layout.height * 0.3, paraugsUi.ownMarkLoaf);
       showCard(this, cards.izslaucit, () => {
         sourcesSheet(
           this,

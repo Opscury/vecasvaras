@@ -28,8 +28,25 @@
  *          burning splinter; sent off «not over the fields»
  *   32521  Einhorns 1649 — called by name with fire; whoever sees them dies
  *          within the year; sent off by the road, not over the rye
- *   32531  Šilings 1832, Tirza — bread and beer; the dead swept out with brooms
+ *   32531  Šilings 1832, Tirza — a feast, the dead called by name, then driven
+ *          out with brooms and sticks
+ *   32530  «Wöchentliche Unterhaltungen» — table for the spirits in the
+ *          priekšnams, rija or pirts; in the morning the housewife drives
+ *          them off with a splinter (the morning send-off)
+ *   32542  Vecumnieki — pies and porridge with meat for the dead on Mārtiņu
+ *          vakars; «Ēdiet, dzeriet, Veļu mātes svētīti» (Veļu māte in Zemgale)
  *   32591  Biksere — Veļu māte, who waits at the cemetery gate
+ *
+ * LEFT OUT ON PURPOSE (mock jury round 2, 4 Dec 2026): spoons standing upright
+ * in the bowls and candles (32517, a Latin Jesuit report from Latgale, 1598)
+ * and bread and beer offered to the dead (32518, Latgale, 1606). Avoti says
+ * those may only be shown as an old outsider's account, so the feast table
+ * holds the Vecumnieki food (32542) instead.
+ *
+ * COMPOSITE. The rija scene stands on a Zemgale record (32546). The feast's
+ * actions — calling with the splinter, sweeping out, by the road — come from
+ * Kurzeme (32509, 32521), Vidzeme (32531) and unlocated descriptions (32512,
+ * 32530), 17th–19th c. The sources card says so on screen.
  *
  * Where the feast is held is an open decision (VKKF plan, due 16 Dec): the
  * istaba, as in the chapter plan, or the rija on Mārtiņu vakars, as in the
@@ -60,10 +77,16 @@ export const paraugsUi = {
   contentGo: L('Turpināt', 'Continue'),
   /** Marks a custom the game made up, wherever it appears. */
   ownMark: L('Spēles paša izdomājums, nav tautas paraža.', 'The game’s own invention, not a folk custom.'),
+  /** Longer marks where the invention isn't obvious from the moment. */
+  ownMarkTable: L(
+    'Lietas pie vietām un sēdvietu mīkla ir spēles izdomājums, nav tautas paraža.',
+    'The belongings at each place and the seating puzzle are the game’s own, not a folk custom.',
+  ),
+  ownMarkLoaf: L('Mirušo maize plauktā ir spēles izdomājums.', 'The loaf for the dead on the shelf is the game’s own invention.'),
   sourcesHeading: L('Uz ko balstās šīs ainas', 'What these scenes stand on'),
   sourcesNote: L(
-    'P. Šmits, «Latviešu tautas ticējumi» (1940–41). Pārbaudīts 2026. gada decembrī; konsultācija ar Folkloras krātuvi plānota 2027. gadā.',
-    'P. Šmits, Latvian Folk Beliefs (1940–41). Checked in December 2026; a consultation with the Archives of Latvian Folklore is planned for 2027.',
+    'Rijas aina balstās Zemgales pierakstā (Rundāle). Veļu mielasta darbības ir spēles kompozīcija no Kurzemes, Vidzemes un nelokalizētiem 17.–19. gadsimta aprakstiem. Spēles izdomājums: mirušo lietas pie vietām un sēdvietu mīkla, saplaisājusī krūze, uguns, kas aizķeras pēc ziedojuma, un maizes klaips plauktā. Salīdzināts ar P. Šmita «Latviešu tautas ticējumiem» (1940–41); ar oriģinālpierakstiem Folkloras krātuvē vēl nav salīdzināts, konsultācija plānota 2027. gadā.',
+    'The barn scene stands on a Zemgale record (Rundāle). The feast’s actions are the game’s composite of 17th–19th-century descriptions from Courland, Vidzeme and unrecorded places. The game’s own inventions: the belongings at each place and the seating puzzle, the cracked mug, the fire catching after the offering, and the loaf on the shelf. Compared with P. Šmits, Latvian Folk Beliefs (1940–41); not yet compared with the original records at the Archives of Latvian Folklore, where a consultation is planned for 2027.',
   ),
   again: L('Vēlreiz no sākuma', 'Play again'),
   back: L('Uz sākumu', 'Back to the title'),
@@ -113,10 +136,10 @@ export const cards = {
   izslaucit: {
     title: L('Veļu izvadīšana', 'Seeing the dead off'),
     line: L(
-      'Rītā veļus izslauka ar **slotu** un izvada pa ceļu, ne pāri laukiem.',
-      'In the morning the dead are swept out with a **broom** and seen off by the road, not over the fields.',
+      'Kad veļi paēduši, viņus izslauka ar **slotu** un izvada pa ceļu, ne pāri laukiem.',
+      'When the dead have eaten, they are swept out with a **broom** and seen off by the road, not over the fields.',
     ),
-    rec: '32509, 32521, 32531',
+    rec: '32509, 32521, 32530, 32531',
   },
 } satisfies Record<string, Card>;
 
@@ -125,9 +148,10 @@ export const cards = {
  * The card reads title, place and citation from `velulaiks.ts`, so the
  * sample, «Avoti» and the application all cite one list. 32518 (a Latin
  * Jesuit report from Latgale) is left out on purpose: 32531 from Tirza gives
- * the brooms in Latvian.
+ * the brooms in Latvian. 32542 gives the food on the table and Veļu māte in
+ * Zemgale; 32530 the morning send-off.
  */
-export const RECORDS = ['32546', '25524', '32489', '32509', '32512', '32521', '32531', '32591'] as const;
+export const RECORDS = ['32546', '25524', '32489', '32542', '32509', '32512', '32521', '32530', '32531', '32591'] as const;
 
 /* ------------------------------------------------------------------ */
 /* Scene 2 — heating the rija                                         */
@@ -286,8 +310,8 @@ export const feast = {
   ] as ReadonlyArray<{ who: Guest; line: Loc }>,
   arrive: [
     L(
-      'Istabā ir tumšs. Uz galda maize, alus krūze un sešas bļodas, karotes saliktas stāvus.',
-      'The room is dark. On the table, bread, a jug of beer and six bowls, the spoons standing upright in them.',
+      'Istabā ir tumšs. Uz galda pīrāgi, biezputra ar gaļu un sešas bļodas.',
+      'The room is dark. On the table, pies, porridge with meat and six bowls.',
     ),
     L(
       'Annas māte runā pusbalsī. Rudens vakaros skaļi nerunā, tas traucē tos, kas nāk. «Sešas vietas, {nameV}. Pie katras kaut kas no viņiem.»',

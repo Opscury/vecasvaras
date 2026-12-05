@@ -189,9 +189,11 @@ export function showCard(scene: Phaser.Scene, card: Card, then: () => void): voi
 }
 
 /** A short note that says something is the game's own invention, not tradition. */
-export function ownMark(scene: Phaser.Scene, x: number, y: number): void {
-  const note = locText(scene, x, y, () => paraugsUi.ownMark, {
+export function ownMark(scene: Phaser.Scene, x: number, y: number, text: Loc = paraugsUi.ownMark): void {
+  const note = locText(scene, x, y, () => text, {
     fontSize: px(19),
+    align: 'center',
+    wordWrap: { width: Layout.width * 0.6 },
     color: Hex.parchmentDim,
     fontStyle: 'italic',
     backgroundColor: 'rgba(20,22,26,0.75)',
@@ -279,11 +281,11 @@ export function sourcesSheet(scene: Phaser.Scene, end: Loc, again: () => void, b
     { fontSize: px(22), color: Hex.parchment, align: 'center', wordWrap: { width: width * 0.8 }, lineSpacing: scaled(8) },
   ).setOrigin(0.5, 0);
   const note = locText(scene, width / 2, 0, () => paraugsUi.sourcesNote, {
-    fontSize: px(19),
+    fontSize: px(21),
     color: Hex.parchmentDim,
     fontStyle: 'italic',
     align: 'center',
-    wordWrap: { width: width * 0.7 },
+    wordWrap: { width: width * 0.78 },
   }).setOrigin(0.5, 0);
   const y = height - scaled(70);
   const bAgain = button(scene, width * 0.3, y, () => paraugsUi.again, again);
