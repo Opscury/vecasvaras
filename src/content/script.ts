@@ -42,7 +42,27 @@ export const ui = {
   retry: L('Mēģināt vēlreiz', 'Try again'),
   /** The small link in the corner of the title screen. */
   sources: L('Avoti', 'Sources'),
+  /** Under the subtitle: which chapter this is and how long it takes. */
+  chapter: L('1. nodaļa · Rudzu laiks · 10–15 minūtes', 'Chapter 1 · Rudzu laiks, the rye harvest · 10–15 minutes'),
+  /** The link to the page that says what the game is and who makes it. */
+  about: L('Par spēli', 'About'),
+  /**
+   * What chapter one is, in the same words wherever it is said: here, on
+   * /par/ and in «Avoti». Change one, change all three.
+   */
+  proto: L(
+    'Prototips, tapis ar MI rīku palīdzību. Folklora citēta no pierakstiem.',
+    'A prototype, made with the help of AI tools. The folklore is quoted from records.',
+  ),
 };
+
+/**
+ * Marks a line as the game's own invention at the moment it is played, not
+ * only at the back of the book. For the three places where the story makes
+ * something up that a player could take for tradition.
+ */
+const OWN_TAG = L('(Spēles izdomājums · sk. Avotus)', '(The game’s own · see Sources)');
+const own = (line: Loc): Loc => ({ lv: `${line.lv}\n${OWN_TAG.lv}`, en: `${line.en}\n${OWN_TAG.en}` });
 
 /** NEW — the beliefs page and the note that a new one was found. */
 export const loreUi = {
@@ -188,9 +208,13 @@ export const village = {
       ),
       // Šmits 19325: the house spirit may dwell «pašu laukā kādā akmenī»;
       // 19340: the first bite of baked bread is his.
-      L(
-        'Vecie saka, ka tajā mīt mājas kungs un pirmais kumoss no katras maizes pienākas viņam. To dod, ne brīdi nedomājot.',
-        'The old people say the house spirit lives in it, and the first bite of every loaf is his. People give it without a second thought.',
+      // The spirit in a stone and his first bite are recorded; a stone in the
+      // middle of the village is ours, and the line says so.
+      own(
+        L(
+          'Vecie saka, ka tajā mīt mājas kungs un pirmais kumoss no katras maizes pienākas viņam. To dod, ne brīdi nedomājot.',
+          'The old people say the house spirit lives in it, and the first bite of every loaf is his. People give it without a second thought.',
+        ),
       ),
     ],
     // NEW — after the crumb.
@@ -647,9 +671,13 @@ export const velns = {
     '“Sleep, sleep! Then the bridge will be as good as your answers were.”',
   ),
   terms: [
-    L(
-      '„Cena vienkārša: pirmais dzīvais, kas pāri ies, būs mans. Nu, pie darba!“',
-      '“The price is simple: the first living thing to cross is mine. Right. To work!”',
+    // The price of the first to cross is the Central European legend's, not
+    // a Latvian record's (see «Avoti»), and the line says so as it is spoken.
+    own(
+      L(
+        '„Cena vienkārša: pirmais dzīvais, kas pāri ies, būs mans. Nu, pie darba!“',
+        '“The price is simple: the first living thing to cross is mine. Right. To work!”',
+      ),
     ),
   ],
   /** NEW — the night, while he builds. */
@@ -960,7 +988,7 @@ export const reckoning = {
     take: {
       verdict: L('Jumis brauc uz klēti.', 'Jumis rides home to the granary.'),
       gain: L('Klēts: stāv, un Jumis tajā. Maize: Jumja klaips.', 'Granary: standing, with Jumis in it. Bread: a Jumis loaf.'),
-      cost: L('Cena: Jumis tagad ēdīs no klēts.', 'The price: Jumis will eat from the granary now.'),
+      cost: own(L('Cena: Jumis tagad ēdīs no klēts.', 'The price: Jumis will eat from the granary now.')),
     },
     all: {
       verdict: L('Jumis nav mierā.', 'Jumis is not satisfied.'),
@@ -1120,6 +1148,9 @@ export const tally = {
   // are whole but something was still given up.
   shortBread: L('Klēts varēja būt pilnāka.', 'The granary could have been fuller.'),
   shortCat: L('Kaķa uz sliekšņa nav.', 'There is no cat on the doorstep.'),
+  /** Under the verdict: what was found, and that there is more coming. */
+  beliefs: L('Atrasti ticējumi: {}.', 'Beliefs found: {}.'),
+  ch2: L('Otrā nodaļa «Veļu laiks» vēl top.', 'Chapter two, «Veļu laiks», is in the making.'),
 };
 
 /** Said in the village the moment the player walks back in and sees the change. */

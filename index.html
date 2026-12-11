@@ -55,10 +55,22 @@
       #rotate {
         position: fixed; inset: 0; z-index: 10; display: none;
         flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-        background: #14161a; color: #e8dfcd; text-align: center; letter-spacing: .06em;
+        padding: 24px; box-sizing: border-box;
+        /* The title painting, darkened: someone who opens the link holding the
+           phone upright should see what the game is, not a black card. */
+        background: linear-gradient(rgba(20, 22, 26, .74), rgba(20, 22, 26, .9)), #14161a url('/art/title.webp') 38% center / cover no-repeat;
+        color: #e8dfcd; text-align: center; letter-spacing: .06em;
       }
+      #rotate h1 { margin: 0 0 2px; font-size: 34px; font-weight: normal; letter-spacing: .22em; }
       #rotate p { margin: 0; font-size: 19px; }
       #rotate p[lang="en"] { color: #bfb49c; font-size: 15px; font-style: italic; }
+      #rotate p.what { max-width: 21em; font-size: 16px; line-height: 1.45; letter-spacing: .02em; color: #d8cdb6; }
+      #rotate p.what[lang="en"] { font-size: 14px; margin-bottom: 22px; }
+      #rotate nav { display: flex; gap: 14px; margin-top: 26px; }
+      #rotate nav a {
+        padding: 11px 18px; border: 1px solid rgba(201, 162, 74, .55); border-radius: 4px;
+        color: #e0bd68; font-size: 16px; text-decoration: none; letter-spacing: .04em;
+      }
       #rotate .phone {
         width: 34px; height: 58px; margin-bottom: 14px;
         border: 3px solid #c9a24a; border-radius: 7px;
@@ -114,9 +126,16 @@
     <div id="game"></div>
     <div id="boot">Senciems</div>
     <div id="rotate" role="status">
+      <h1>SENCIEMS</h1>
+      <p class="what" lang="lv">Latviešu folkloras spēle. Pirmā nodaļa, 10–15 minūtes, bez maksas.</p>
+      <p class="what" lang="en">A game of Latvian folklore. Chapter one, 10–15 minutes, free.</p>
       <div class="phone" aria-hidden="true"></div>
-      <p lang="lv">Pagriez ierīci</p>
-      <p lang="en">Turn your device</p>
+      <p lang="lv">Pagriez telefonu sāniski, lai spēlētu</p>
+      <p lang="en">Turn your phone sideways to play</p>
+      <nav>
+        <a href="./par/"><span lang="lv">Par spēli</span></a>
+        <a href="./avoti/"><span lang="lv">Avoti</span></a>
+      </nav>
     </div>
     <button id="fs" type="button" aria-label="Pilnekrāna režīms / Fullscreen" title="Pilnekrāna režīms · Fullscreen">
       <svg class="enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"

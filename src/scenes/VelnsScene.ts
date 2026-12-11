@@ -1,3 +1,4 @@
+import { track } from '../core/track';
 import Phaser from 'phaser';
 import { velns, opening, reckoning, items, type OpeningRiddle } from '../content/script';
 import { state } from '../core/state';
@@ -966,6 +967,7 @@ export class VelnsScene extends Phaser.Scene {
     // The jug is booked here with everything else: he names it on the way out
     // whatever happened, so there is no ending in which the debt is not owed.
     state.patch({ velns: outcome, velnsPick: pick, catLost: catLost(pick), devilGone: gone, jugOwed: true });
+    track('bog-settled', { pick, riddles: this.riddleRight ? 'right' : 'wrong', outcome });
     if (respect) {
       this.bagUi.setAway('hat', true);
       bag.add('hat');

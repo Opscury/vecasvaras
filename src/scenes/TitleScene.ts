@@ -13,6 +13,10 @@ import { fadeIn, goTo, isLeaving } from './transition';
 import { audio } from '../core/audio';
 import { AVOTI_PATH } from '../content/avoti';
 import { HeroPick } from '../ui/HeroPick';
+import { track } from '../core/track';
+
+/** The page that says what the game is and who makes it. */
+const ABOUT_PATH = './par/';
 
 /**
  * The menu sits above every atmospheric layer. Without this the fog sheets
@@ -86,6 +90,19 @@ export class TitleScene extends Phaser.Scene {
         fontFamily: Fonts.body,
         fontSize: px(26),
         color: Hex.parchmentDim,
+      })
+      .setOrigin(0.5)
+      .setAlpha(0)
+      .setDepth(MENU_DEPTH + 1);
+
+    // Which chapter this is and how long it takes: a stranger sent the link
+    // should know what they are agreeing to before the first click.
+    const chapter = this.add
+      .text(titleX, height * 0.36 + 116 + scaled(46), t(ui.chapter), {
+        fontFamily: Fonts.body,
+        fontSize: px(21),
+        color: Hex.parchmentDim,
+        fontStyle: 'italic',
       })
       .setOrigin(0.5)
       .setAlpha(0)
@@ -188,6 +205,7 @@ export class TitleScene extends Phaser.Scene {
     sources.on('pointerout', () => sources.setColor(Hex.parchmentDim));
     // On pointerup, so the browser counts it as the player's own click.
     sources.on('pointerup', () => {
+      track('avoti-opened', { from: 'title' });
       try {
         window.open(AVOTI_PATH, '_blank', 'noopener');
       } catch {
@@ -195,7 +213,47 @@ export class TitleScene extends Phaser.Scene {
       }
     });
 
-    const targets = [title, rule, sub, start, sources, ...(restart ? [restart] : [])];
+    // «Par spēli», beside it: what this is, who makes it, what comes next.
+    const about = this.add
+      .text(0, height - scaled(30), t(ui.about), {
+        fontFamily: Fonts.body,
+        fontSize: px(20),
+        color: Hex.parchmentDim,
+      })
+      .setOrigin(1, 1)
+      .setAlpha(0)
+      .setDepth(MENU_DEPTH + 1);
+    const hitAbout = padHit(about, 160, 56);
+    const placeAbout = () => {
+      about.setX(sources.x - sources.width - scaled(48));
+      hitAbout();
+    };
+    placeAbout();
+    about.on('pointerover', () => about.setColor(Hex.parchment));
+    about.on('pointerout', () => about.setColor(Hex.parchmentDim));
+    about.on('pointerup', () => {
+      try {
+        window.open(ABOUT_PATH, '_blank', 'noopener');
+      } catch {
+        /* nothing to do */
+      }
+    });
+
+    // What chapter one is, said where everyone passes, in the same words as
+    // /par/ and «Avoti».
+    const proto = this.add
+      .text(titleX, height * 0.62 + scaled(hasRun ? 150 : 110), t(ui.proto), {
+        fontFamily: Fonts.body,
+        fontSize: px(18),
+        color: Hex.parchmentDim,
+        align: 'center',
+        wordWrap: { width: width * 0.4 },
+      })
+      .setOrigin(0.5, 0)
+      .setAlpha(0)
+      .setDepth(MENU_DEPTH + 1);
+
+    const targets = [title, rule, sub, chapter, start, sources, about, proto, ...(restart ? [restart] : [])];
     this.tweens.add({ targets, alpha: 1, duration: 900, delay: 250, ease: 'Sine.easeOut' });
 
     new Chrome(this);
@@ -208,6 +266,10 @@ export class TitleScene extends Phaser.Scene {
       placeRestart?.();
       sources.setText(t(ui.sources));
       placeSources();
+      chapter.setText(t(ui.chapter));
+      about.setText(t(ui.about));
+      placeAbout();
+      proto.setText(t(ui.proto));
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
   }

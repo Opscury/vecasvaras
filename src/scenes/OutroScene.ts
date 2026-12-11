@@ -20,6 +20,9 @@ import { CHIMNEYS, SHEAF_SLOTS, addEvening, addSheaf, addUpgrades } from './vill
 import { audio } from '../core/audio';
 import { stoneNote } from '../content/primer';
 import { makeBlob } from '../fx/textures';
+import { lore } from '../core/lore';
+import { AVOTI_PATH } from '../content/avoti';
+import { secondsIn, track } from '../core/track';
 
 /**
  * The ending, in four movements:
@@ -356,12 +359,58 @@ export class OutroScene extends Phaser.Scene {
     };
     layout();
 
-    // The way on.
-    const next = this.button(width / 2, height * 0.85, ui.restart, true);
+    // What was found, and that the story goes on. The screen used to end on a
+    // verdict and one button back to the start, which told a first-time
+    // player there was nothing else here.
+    const moreLoc = (): Loc => {
+      const n = L(`${lore.count}/${lore.total}`, `${lore.count}/${lore.total}`);
+      const found = fillLoc(tally.beliefs, n);
+      return { lv: `${found.lv} ${tally.ch2.lv}`, en: `${found.en} ${tally.ch2.en}` };
+    };
+    const more = add(width / 2, 0, moreLoc, { size: px(20), colour: Hex.parchmentDim, italic: true });
+
+    // The ways on, in one row: the sources, the page about the game, and —
+    // last — another year.
+    const gap = scaled(26);
+    const srcBtn = this.button(0, 0, ui.sources, false);
+    const aboutBtn = this.button(0, 0, ui.about, false);
+    const next = this.button(0, 0, ui.restart, true);
+    const open = (url: string) => {
+      try {
+        window.open(url, '_blank', 'noopener');
+      } catch {
+        /* nothing to do */
+      }
+    };
+    // On pointerup, so the browser counts it as the player's own click.
+    srcBtn.txt.on('pointerup', () => {
+      track('avoti-opened', { from: 'end' });
+      open(AVOTI_PATH);
+    });
+    aboutBtn.txt.on('pointerup', () => open('./par/'));
     next.txt.on('pointerdown', () => this.playAgain());
-    const placeNext = () =>
-      next.txt.setY(Math.max(height * 0.85, note.y + note.height / 2 + scaled(28) + next.txt.height / 2));
+
+    const proto = add(width / 2, 0, () => ui.proto, { size: px(17), colour: Hex.parchmentDim });
+
+    const placeNext = () => {
+      more.setY(note.y + note.height / 2 + scaled(16) + more.height / 2);
+      const row = [srcBtn.txt, aboutBtn.txt, next.txt];
+      const total = row.reduce((w, b) => w + b.width, 0) + gap * (row.length - 1);
+      const rowY = Math.max(height * 0.855, more.y + more.height / 2 + scaled(20) + next.txt.height / 2);
+      let x = width / 2 - total / 2;
+      row.forEach((b) => {
+        b.setPosition(x + b.width / 2, rowY);
+        x += b.width + gap;
+      });
+      proto.setY(Math.min(height - proto.height / 2 - scaled(8), rowY + next.txt.height / 2 + scaled(14) + proto.height / 2));
+    };
     placeNext();
+
+    track('finished', {
+      minutes: secondsIn() < 0 ? -1 : Math.round(secondsIn() / 60),
+      beliefs: lore.count,
+      ending: kind,
+    });
 
     // Carve the marks one after the other, then let the words follow.
     const fadeUp = (target: Phaser.GameObjects.GameObject, delay: number, duration = 700, onComplete?: () => void) =>
@@ -385,6 +434,10 @@ export class OutroScene extends Phaser.Scene {
     });
     fadeUp(verdict, 3400);
     fadeUp(note, 4100);
+    fadeUp(more, 4500, 600);
+    fadeUp(srcBtn.txt, 4800, 600);
+    fadeUp(aboutBtn.txt, 4800, 600);
+    fadeUp(proto, 5000, 600);
     fadeUp(next.txt, 4800, 600, () => {
       this.canGoOn = true;
     });
@@ -392,6 +445,8 @@ export class OutroScene extends Phaser.Scene {
     const off = i18n.onChange(() => {
       texts.forEach((x) => x.obj.setText(t(x.loc())));
       layout();
+      srcBtn.refresh();
+      aboutBtn.refresh();
       next.refresh();
       placeNext();
     });

@@ -1,3 +1,4 @@
+import { markStart, track } from '../core/track';
 import Phaser from 'phaser';
 import { t, vocative } from '../core/i18n';
 import { hero, pickName } from '../content/hero';
@@ -199,6 +200,8 @@ export class HeroPick {
       const fixed = this.vInput.value.replace(/\s+/g, ' ').trim().slice(0, 20);
       const nameV = this.fixing && fixed && fixed !== vocative(tidy) ? fixed : '';
       state.patch({ gender: this.gender, name: tidy, nameV, heroChosen: true });
+      markStart();
+      track('started');
       audio.play('click', { volume: 0.5 });
       this.finish(this.onDone);
     });

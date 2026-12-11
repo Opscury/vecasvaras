@@ -1,3 +1,4 @@
+import { track } from '../core/track';
 import Phaser from 'phaser';
 import { fillLoc, i18n, L, t } from '../core/i18n';
 import { lore, LORE_SHOWN, type LoreId } from '../core/lore';
@@ -48,6 +49,7 @@ const STATUS_ORDER = Object.keys(STATUS_LABEL) as SourceStatus[];
 
 /** Opens a page in a new tab. Called from a pointerup, so browsers let it through. */
 function openOut(url: string): void {
+  if (url === AVOTI_PATH) track('avoti-opened', { from: 'book' });
   try {
     window.open(url, '_blank', 'noopener');
   } catch {

@@ -1,3 +1,4 @@
+import { secondsIn, track } from '../core/track';
 import Phaser from 'phaser';
 import { type Loc } from '../core/i18n';
 import { items, jumis, reckoning } from '../content/script';
@@ -114,6 +115,8 @@ export class JumisScene extends Phaser.Scene {
   private painting!: Painting;
   private tally!: SheafTally;
   private phase: Phase = 'arrive';
+  /** The first stroke of this visit has been counted. */
+  private struck = false;
 
   /** The cut field, revealed by a mask the player paints with the blade. */
   private cutImg!: Phaser.GameObjects.Image;
@@ -169,6 +172,7 @@ export class JumisScene extends Phaser.Scene {
     const after = data?.after === true;
     audio.ambient('field');
 
+    this.struck = false;
     // Phaser reuses this instance on every visit, so every field starts over.
     this.spots = [];
     this.phase = after ? 'after' : 'arrive';
@@ -547,6 +551,10 @@ export class JumisScene extends Phaser.Scene {
     if (inEllipse(EAR, x, y)) {
       this.strikeEar();
       return;
+    }
+    if (!this.struck) {
+      this.struck = true;
+      track('first-stroke', { seconds: secondsIn() });
     }
     this.revealSky();
     this.paint(x, y);
@@ -969,6 +977,7 @@ export class JumisScene extends Phaser.Scene {
       sheaves,
       fieldMask: this.cover.encode(),
     });
+    track('field-settled', { pick });
 
     const base = TRUE_STALK.h / this.stalk.height;
     if (pick === 'leave') {
