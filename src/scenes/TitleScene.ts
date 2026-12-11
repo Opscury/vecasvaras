@@ -13,11 +13,6 @@ import { fadeIn, goTo, isLeaving } from './transition';
 import { audio } from '../core/audio';
 import { AVOTI_PATH } from '../content/avoti';
 import { HeroPick } from '../ui/HeroPick';
-import { paraugsUi } from '../content/paraugs2';
-import { flags } from '../core/flags';
-
-/** `?nodala=2` opens the chapter 2 sample once, on the first visit to the title. */
-let sampleLinkUsed = false;
 
 /**
  * The menu sits above every atmospheric layer. Without this the fog sheets
@@ -200,26 +195,7 @@ export class TitleScene extends Phaser.Scene {
       }
     });
 
-    // The chapter 2 sample (VKKF, Dec 2026): beside «Avoti», same weight.
-    const sample = this.add
-      .text(width - scaled(36), height - scaled(30) - scaled(56), t(paraugsUi.link), {
-        fontFamily: Fonts.body,
-        fontSize: px(22),
-        color: Hex.rye,
-      })
-      .setOrigin(1, 1)
-      .setAlpha(0)
-      .setDepth(MENU_DEPTH + 1);
-    const placeSample = padHit(sample, 220, 56);
-    sample.on('pointerover', () => sample.setColor(Hex.ryeBright));
-    sample.on('pointerout', () => sample.setColor(Hex.rye));
-    sample.on('pointerdown', () => this.openSample());
-    if (flags.chapterTwo && !sampleLinkUsed) {
-      sampleLinkUsed = true;
-      this.time.delayedCall(300, () => this.openSample());
-    }
-
-    const targets = [title, rule, sub, start, sources, sample, ...(restart ? [restart] : [])];
+    const targets = [title, rule, sub, start, sources, ...(restart ? [restart] : [])];
     this.tweens.add({ targets, alpha: 1, duration: 900, delay: 250, ease: 'Sine.easeOut' });
 
     new Chrome(this);
@@ -232,30 +208,8 @@ export class TitleScene extends Phaser.Scene {
       placeRestart?.();
       sources.setText(t(ui.sources));
       placeSources();
-      sample.setText(t(paraugsUi.link));
-      placeSample();
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
-  }
-
-  /**
-   * The chapter 2 sample. Anna calls the player by name there too, so a
-   * player who has not said who they are yet gets the same card Begin
-   * shows; without it every sample run was «Jānis».
-   */
-  private openSample(): void {
-    if (isLeaving(this)) return;
-    if (state.get().heroChosen) {
-      goTo(this, 'Ch2Rija');
-      return;
-    }
-    if (this.picking) return;
-    this.picking = true;
-    new HeroPick(
-      this,
-      () => goTo(this, 'Ch2Rija'),
-      () => (this.picking = false),
-    );
   }
 
   private begin(): void {
