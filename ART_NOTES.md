@@ -338,3 +338,60 @@ modern objects, electric light, symbols on walls, swastika, fantasy, cartoon):
 > light is a burning pine splinter (skals) in an iron holder at the end of the table, warm
 > orange key light falling off into deep grey-violet darkness, log walls, small window with
 > blue night. Quiet, solemn, soft fill, limited visible brushwork, no people.
+
+## Checked against Latvian sources (19 Dec 2026)
+
+Chapter one's look was compared with Latvian sources: museum records in the joint
+catalogue (nmkk.lv, cited by inventory number), Grīnbergs 2012 on the cult stones of
+Zemgale, the Alšvanga costume page. The research table is in the project files
+(`senciems/visual-refs/ch1-visual-refs.md`, 25 rows). What players see of it is the section
+«Kā ciems izskatās» on `/avoti/`, from `src/content/izskats.ts`: four labels, «Atbilst
+avotam», «Daļēji pārbaudīts», «Jāapstiprina», «Bez avota». Keep that file and this list in
+step when a picture changes.
+
+One correction to the research table: it reads the footwear of Ilze and both reapers as
+clogs or low shoes. At full size they are pastalas over leg wraps with cords, which is what
+the drawings show. Only Krišs was wrong.
+
+### Changed
+
+| Picture | Was | Now | How |
+|---|---|---|---|
+| `kriss.png` | tall dark boots | pastalas, linen leg wraps, crossed cords | Picsart Image Edit; only the lower legs taken, `tools/kriss_pastalas.py`. Old: `art-src/kriss_boots.png` |
+| `bg/village.jpg` | stone with a spiral top and interlace | plain lichened boulder, same place and size | Ideogram 4.5 Precise Edit through Picsart; the rest of the painting is pixel-identical. Old: `bg/village_carved.jpg` |
+| `bg/title.jpg` | cut lines and star signs on the stone's face | plain granite | no generation: `tools/plain_stone.py`. Old: `bg/title_engraved.jpg` |
+| `primer_stone.png` | carved spiral | plain face with three small hollows | Ideogram 4.5 Precise Edit, then the ink-vignette step. Old: `primer_stone_spiral_raw.jpg` |
+| `par/img/kalns-*.webp` | the old title painting | resized from the new one | Pillow |
+
+The raw candidates, kept and rejected, are in `art-src/picsart-2026-12-19/`.
+
+### Still to redraw (fix list)
+
+1. **Sheaves** (`sheaf_a.png`, `sheaf_b.png`): fat, short ears that read as wheat or barley.
+   Rye: stalks about twice as long for the same girth, slim ears 10–15 cm that nod, long
+   fine awns, bound with a twisted band of its own straw, not twine. Two Picsart edits were
+   tried and rejected (`picsart-2026-12-19/sheaf_*.png`: more wheat-like, and not in the
+   painted hand). Needs a fresh generation from a rye photograph or a painted one. The medal
+   LNVM CVVM 122359 is the period picture of a sheaf with a sickle.
+2. **Annas māte's shawl** (`elder.png`, `portrait_anna.png`): dark green, where the drawings
+   LNVM CVVM 244265 and 244216 show a half-coat or a white villaine with dark end bands and a
+   brooch. **Wait** for the answer to the question sent to specialists on 19 Dec before
+   repainting; «Avoti» shows it as «Jāapstiprina». Her low dark shoes can get pastala cords in
+   the same pass.
+3. **The reaper woman's skirt** (`player_woman.jpg`, `walk_woman.png`): grey with fine stripes;
+   the drawings show plain dark or light-blue skirts, but they give no region, and Zemgale
+   skirts need checking in Rozenberga 2003 before anything is repainted. A recolour of the
+   walk sheet by value was tried and looked patched. Changing it properly means a new still
+   and a new walking take (`tools/build_walksheet.py`).
+4. **Krišs's coat**: hangs open with no hooks; N4 and the Alšvanga page have it gathered at
+   the waist and closed with hooks. Low priority. His new legs are a cleaner hand than the
+   rest of him; fine at the size he is drawn, worth a repaint if he is ever shown large.
+5. **Ilze**: no change now. A narrow vainadziņš and a pale villaine are what LNVM CVVM 244212
+   shows for a young woman; her woven band is listed as the game's choice.
+6. **Stone enclosure in the square** (`village.jpg`, left of centre): nobody knows what it is.
+   Paint it out or give it a use.
+7. **Loaf and bag** (`item_bread_*.png`, `item_bag.png`): both look modern; no source found for
+   either yet, so nothing to repaint towards.
+8. **Screenshots that still show the carved stone**: `public/par/img/ciems-*.webp` (a game
+   screenshot) and both `og.jpg` (faintly). Retake after the next deploy.
+9. **Provenance** of `field.jpg` and `bog.jpg` is still open (CREDITS.md).

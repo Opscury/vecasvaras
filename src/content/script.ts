@@ -203,8 +203,11 @@ export const village = {
     label: L('Akmens', 'The stone'),
     lines: [
       L(
-        'Pelēks akmens ciema vidū, vecāks par visām mājām ap to. Neviens vairs neatceras, kas tajā iekalts.',
-        'A grey stone in the middle of the village, older than every house around it. Nobody remembers any more what was cut into it.',
+        // A plain stone: the cult stones of Zemgale carry footprints or cup
+        // hollows or nothing, never ornament (Grīnbergs 2012; izskats.ts). The
+        // painting lost its carved pattern to match, and this line its «iekalts».
+        'Pelēks, ķērpjiem apaudzis akmens ciema vidū, vecāks par visām mājām ap to. Neviens vairs neatceras, kas to te nolicis.',
+        'A grey stone in the middle of the village, grown over with lichen, older than every house around it. Nobody remembers any more who set it here.',
       ),
       // Šmits 19325: the house spirit may dwell «pašu laukā kādā akmenī»;
       // 19340: the first bite of baked bread is his.
@@ -325,8 +328,8 @@ export const village = {
     ),
     sickleOnCat: L('Nē.', 'No.'),
     sickleOnStone: L(
-      'Akmenī ar sirpi negriež. Tas cirsts sen, un ne ar sirpi.',
-      'You do not cut stone with a sickle. It was carved long ago, and not with one.',
+      'Akmenī ar sirpi negriež. Tas te stāv ilgāk nekā jebkurš sirpis.',
+      'You do not cut stone with a sickle. It has stood here longer than any sickle.',
     ),
     catOnStone: L(
       'Kaķis nolec, apiet akmenim apkārt un ielec atpakaļ kulē.',

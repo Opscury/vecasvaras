@@ -60,8 +60,10 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     texture: 'item-hat',
     name: L('Velna cepure', 'The Devil’s hat'),
     note: L(
-      'Veca filca cepure ar diviem caurumiem virsā. Ož pēc purva un dūmiem.',
-      'An old felt hat with two holes in the crown. It smells of bog and smoke.',
+      // A ratene: the ordinary farmer's hat, wide brim and a red band (izskats.ts).
+      // That the Devil wears what every man in the village wears is the point.
+      'Veca filca platmale ar sarkanu lenti, tāda pati kā ciema vīriem, tikai ar diviem caurumiem virsā. Ož pēc purva un dūmiem.',
+      'An old felt hat, wide brim and red band, the same as the village men wear, only with two holes in the crown. It smells of bog and smoke.',
     ),
   },
 };

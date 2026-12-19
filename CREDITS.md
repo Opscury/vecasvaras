@@ -94,6 +94,15 @@ Images, **Flux 2 Pro**:
 shoulders), upscaled with Lanczos, set on a painted dark backdrop and masked to an oval —
 so it carries whatever provenance `velns.png` has.
 
+Edits, December 2026 (the look checked against Latvian sources, see ART_NOTES.md):
+
+| File | What it is |
+|---|---|
+| `kriss.png` | Lower legs only, from a **Picsart Image Edit** pass over the September figure (boots to pastalas), composited and toned locally by `tools/kriss_pastalas.py` |
+| `bg/village.jpg` | The stone only, **Ideogram 4.5 Precise Edit** through Picsart (carved stone to plain boulder); everything else is the pre-existing painting |
+| `primer_stone_raw.jpg` | The stone only, **Ideogram 4.5 Precise Edit** (spiral removed) |
+| `bg/title.jpg` | Not generated: the cut lines taken off the stone locally by `tools/plain_stone.py` |
+
 Video, **Hailuo 2.3 Fast** (image-to-video):
 
 | File | What it is |
@@ -138,4 +147,4 @@ All other text is original to this project.
 
 ---
 
-*Last updated: 12 October 2026*
+*Last updated: 19 December 2026*

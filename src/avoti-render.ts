@@ -25,6 +25,7 @@ import {
   type SourceEntry,
   type SourceStatus,
 } from './content/avoti';
+import { LOOK_STATUS_EXPLAIN, LOOK_STATUS_LABEL, LOOK_TEXT, lookEntries, type LookEntry, type LookStatus } from './content/izskats';
 
 const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -37,6 +38,7 @@ const UI = {
   where: { lv: 'Spēlē', en: 'In the game' },
   updated: { lv: 'Atjaunināts', en: 'Updated' },
   write: { lv: 'Rakstīt', en: 'Write to' },
+  picture: { lv: 'Attēls', en: 'Picture' },
 } satisfies Record<string, Loc>;
 
 const STATUSES = Object.keys(STATUS_LABEL) as SourceStatus[];
@@ -61,12 +63,34 @@ function entry(e: SourceEntry, lang: Lang): string {
       </li>`;
 }
 
+const LOOK_STATUSES = Object.keys(LOOK_STATUS_LABEL) as LookStatus[];
+
+/** One row of «Kā ciems izskatās». Its own class, so the folklore count never includes it. */
+function look(e: LookEntry, lang: Lang): string {
+  const cite = e.cite ? `<p class="cite">${esc(e.cite[lang])}</p>` : '';
+  const link = e.url
+    ? `<p class="open"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(UI.open[lang])} ↗</a></p>`
+    : '';
+  return `
+      <li class="entry look">
+        <div class="meta"><span>${esc(UI.picture[lang])}</span><span>${esc(e.where[lang])}</span></div>
+        <h3>${esc(e.title[lang])}</h3>
+        <span class="tag tag-look-${e.status}">${esc(LOOK_STATUS_LABEL[e.status][lang])}</span>
+        ${cite}<p class="note">${esc(e.note[lang])}</p>${link}
+      </li>`;
+}
+
 function body(lang: Lang, updated: string): string {
   const entries = allEntries();
   const ch2 = chapter2Entries();
   const legend = STATUSES.map((st) => {
     const n = entries.filter((e) => e.status === st).length;
     return `<li><span class="tag tag-${st}">${esc(STATUS_LABEL[st][lang])}</span> <span class="count">${n}</span><br><span class="muted">${esc(STATUS_EXPLAIN[st][lang])}</span></li>`;
+  }).join('');
+  const looks = lookEntries();
+  const lookLegend = LOOK_STATUSES.map((st) => {
+    const n = looks.filter((e) => e.status === st).length;
+    return `<li><span class="tag tag-look-${st}">${esc(LOOK_STATUS_LABEL[st][lang])}</span> <span class="count">${n}</span><br><span class="muted">${esc(LOOK_STATUS_EXPLAIN[st][lang])}</span></li>`;
   }).join('');
   const works = WORKS.map(
     (w) => `<li>${esc(w.cite[lang])} <a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.urlLabel)}</a></li>`,
@@ -92,6 +116,13 @@ function body(lang: Lang, updated: string): string {
       <section>
         <h2>${esc(AVOTI_TEXT.entries[lang])}</h2>
         <ol class="entries">${entries.map((e) => entry(e, lang)).join('')}
+        </ol>
+      </section>
+      <section id="izskats">
+        <h2>${esc(LOOK_TEXT.heading[lang])}</h2>
+        <p>${esc(LOOK_TEXT.intro[lang])}</p>
+        <ul class="legend">${lookLegend}</ul>
+        <ol class="entries looks">${looks.map((e) => look(e, lang)).join('')}
         </ol>
       </section>
       <section id="velu-laiks">

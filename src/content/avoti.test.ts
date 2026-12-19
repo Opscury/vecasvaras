@@ -72,3 +72,52 @@ describe('Avoti — the sources list', () => {
       .forEach((d) => expect(html).toContain(`${d.ld} numurs vēl jāsalīdzina`));
   });
 });
+
+import { LOOK_STATUS_LABEL, lookEntries } from './izskats';
+
+describe('Kā ciems izskatās — the sources for the pictures', () => {
+  const looks = lookEntries();
+
+  it('has both languages and a note for every row', () => {
+    looks.forEach((e) => {
+      [e.title, e.where, e.note, e.cite].forEach((loc) => {
+        if (!loc) return;
+        expect(loc.lv.trim(), e.key).not.toBe('');
+        expect(loc.en.trim(), e.key).not.toBe('');
+      });
+    });
+    expect(new Set(looks.map((e) => e.key)).size).toBe(looks.length);
+  });
+
+  it('never says a picture matches or was partly checked without naming the source', () => {
+    looks
+      .filter((e) => e.status === 'match' || e.status === 'partial')
+      .forEach((e) => {
+        expect(e.cite, e.key).not.toBeNull();
+        expect(e.url, e.key).toMatch(/^https:\/\//);
+      });
+  });
+
+  it('cites museum records by inventory number', () => {
+    looks
+      .filter((e) => e.url === 'https://www.nmkk.lv/')
+      .forEach((e) => expect(e.cite!.lv, e.key).toMatch(/(CVVM|MNM|AiVMM|DNM pk) ?\d+/));
+  });
+
+  it('keeps the two open questions marked to confirm, and names nobody as a consultant', () => {
+    expect(looks.find((e) => e.key === 'izskats:annasLakats')?.status).toBe('confirm');
+    expect(looks.find((e) => e.key === 'izskats:loguGaisma')?.status).toBe('confirm');
+    const all = JSON.stringify(looks);
+    expect(all).not.toMatch(/brīvdabas muzej\w* (konsult|ieteic|apstiprin)/i);
+    expect(all).not.toMatch(/konsultant/i);
+  });
+
+  it('renders on the page as its own section, outside the folklore count', () => {
+    const html = renderAvoti('2026-12-19');
+    expect(html).toContain('id="izskats"');
+    expect(html.split('class="entry look"').length - 1).toBe(looks.length * 2);
+    (Object.keys(LOOK_STATUS_LABEL) as Array<keyof typeof LOOK_STATUS_LABEL>).forEach((st) =>
+      expect(html).toContain(`tag-look-${st}`),
+    );
+  });
+});

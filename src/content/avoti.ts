@@ -368,8 +368,8 @@ export function allEntries(): SourceEntry[] {
     cite: null,
     url: null,
     note: L(
-      'Pierakstos mājas kungs ir vienas sētas gars, un viņa vietai citi nedrīkst pieiet klāt (Šmits, Nr. 19325). Ka viņš mīt visa ciema kopīgajā akmenī, ir spēles izdomājums.',
-      'In the records the mājas kungs belongs to one farm, and others may not go near his place (Šmits, no. 19325). Living in a stone the whole village shares is the game’s own.',
+      'Pierakstos mājas kungs ir vienas sētas gars, un viņa vietai citi nedrīkst pieiet klāt (Šmits, Nr. 19325). Ka viņš mīt visa ciema kopīgajā akmenī, ir spēles izdomājums. Arī zīmes, ko akmens rāda gada beigās, ir spēles: Zemgales kulta akmeņos ir tikai pēdas un bedrītes (A. Grīnbergs, «Zemgales reģiona senās kulta vietas», 2012).',
+      'In the records the mājas kungs belongs to one farm, and others may not go near his place (Šmits, no. 19325). Living in a stone the whole village shares is the game’s own. So are the marks the stone shows at the end of the year: the cult stones of Zemgale carry only footprints and cup hollows (A. Grīnbergs, Zemgales reģiona senās kulta vietas, 2012).',
     ),
   });
   out.push({
@@ -390,7 +390,10 @@ export function allEntries(): SourceEntry[] {
     status: 'own',
     cite: null,
     url: null,
-    note: L('Spēles stāsts: cepure, ko velns atstāj tam, kas viņam atbildēja kā līdzīgs.', 'The game’s story: the hat the Devil leaves for someone who answered him as an equal.'),
+    note: L(
+      'Spēles stāsts: cepure, ko velns atstāj tam, kas viņam atbildēja kā līdzīgs. Pati cepure ir parasta zemnieka platmale ar sarkanu lenti; par to sk. «Kā ciems izskatās».',
+      'The game’s story: the hat the Devil leaves for someone who answered him as an equal. The hat itself is an ordinary farmer’s wide-brimmed hat with a red band; see “How the village looks”.',
+    ),
   });
   out.push({
     key: 'stasts:overTable',

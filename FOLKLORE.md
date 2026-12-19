@@ -227,3 +227,13 @@ oven), 32502 Vecumnieki, 32500 Lielplatone, 32489 Kroņa-Vircava, 32568 and
 
 Checked against Šmits (1940–41), not the manuscripts. The page says so, and the
 planned Folkloras krātuve consultation is where the originals get looked at.
+
+---
+
+## Pictures (December 2026)
+
+The same rule now covers what the game shows: clothes, tools and the stone are listed in
+`src/content/izskats.ts` with the source each was checked against, and shown on `/avoti/` as
+«Kā ciems izskatās». Museum records are cited by museum and inventory number. Two rows wait
+for an answer from specialists and stay «Jāapstiprina»; nobody is named as a consultant
+until they have agreed to be. ART_NOTES.md has what was repainted and what is left.

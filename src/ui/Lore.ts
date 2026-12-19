@@ -10,6 +10,7 @@ import { audio } from '../core/audio';
 import { walkSign } from './Sign';
 import { makeParchment } from '../fx/textures';
 import { allEntries, ch2CountLine, AVOTI_PATH, AVOTI_TEXT, AVOTI_URL_LABEL, GARAMANTAS_URL, STATUS_EXPLAIN, STATUS_LABEL, WORKS, type SourceStatus } from '../content/avoti';
+import { LOOK_TEXT } from '../content/izskats';
 
 const num = (n: number): { lv: string; en: string } => L(String(n), String(n));
 
@@ -518,7 +519,13 @@ export class LorePage {
     // and leave the list itself to the sources page.
     const ch2 = this.para(cx, y, t(ch2CountLine(AVOTI_TEXT.bookCh2)), { size: 21, color: RED_HEX, italic: true });
     out.push(ch2);
-    y += ch2.height;
+    y += ch2.height + 14;
+
+    // The pictures have their own list (content/izskats.ts): one line here,
+    // the list itself on the sources page.
+    const looks = this.para(cx, y, t(LOOK_TEXT.book), { size: 21, color: INK_FAINT, italic: true });
+    out.push(looks);
+    y += looks.height;
 
     this.fitLeaf(out, cx, top, y, page);
     return out;
