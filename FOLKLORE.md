@@ -91,6 +91,19 @@ unused.
 | Lights on the bog lead you astray | ✅ | Šmits 28643 |
 | The first bite of new bread at the stone | ✅ (reworked) | Šmits 19325, 19340 |
 
+## The New Year plate fortune — `/jaungads/` (December 2026)
+
+A one-page game outside the chapters: things under overturned plates, lift one.
+Five tables, each one record from Šmits, «Jaunsgads. Vispārīgā zīlēšana»
+([jaunsg.htm](https://valoda.ailab.lv/folklora/ticejumi/jaunsg.htm#jaunsg2), read 22 Dec 2026):
+**10921** Dole, **10915** Džūkste, **10924** Valle, **10918** Jelgava, **10919** Kroņa-Vircava.
+
+What lies on each table, what it means and how often you lift are the
+record's. Where a record gives no meaning (coal and earth in 10919, meat and
+cloth in 10918) the page says so. **The game's own:** the shuffle, and putting
+the plate back between lifts; the page says that too. `src/jaungads/tables.test.ts`
+checks every quote against `sources.ts`.
+
 ## Apjumības — the feast at the end of chapter one (October 2026)
 
 The outro now plays a short harvest-home feast before the tally. The brief

@@ -50,6 +50,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         avoti: resolve(__dirname, 'avoti/index.html'),
         par: resolve(__dirname, 'par/index.html'),
+        jaungads: resolve(__dirname, 'jaungads/index.html'),
       },
     },
   },

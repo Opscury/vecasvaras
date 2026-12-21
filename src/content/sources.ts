@@ -3,7 +3,8 @@
  * editions at valoda.ailab.lv/folklora/ (Sept 2026), with the print's
  * line-break hyphens joined — nothing else touched.
  *
- * The game never imports this. It is here so `lore.test.ts` can check that
+ * The game never imports this. It is here so `lore.test.ts` (and, for the New
+ * Year page, `src/jaungads/tables.test.ts`) can check that
  * every verse, belief and riddle the game presents as folklore really is in
  * the source it cites. Change a quote in the game and the test tells you if
  * it has drifted from its record; add a new one and it must be added here too.
@@ -16,6 +17,18 @@
 
 /** Šmits, «Latviešu tautas ticējumi», by record number. */
 export const TICEJUMI: Record<string, string> = {
+  // The plate fortunes of New Year's Eve, for /jaungads/ («Vispārīgā zīlēšana»,
+  // jaunsg.htm#jaunsg2, read 22 Dec 2026).
+  '10915':
+    "Jauna gada vakarā liek apakš šķīvjiem dažādas lietas. Kas uzceļ atslēgas, būs saimnieks, kas koka gabalu, tas mirs, kas kroni, tas precēsies, kas bērza zaru tas dabūs pērienu, u. t. t. [Sal. Ziemas svētki.] /R. Bērziņš, Džūkste./",
+  '10918':
+    "Jaungada vakarā uz galda zem apgāztiem šķīvjiem saliek dažādus priekšmetus, kā atslēgu, maizi, gaļu, drēbes gabalus, zemi u. t. t. Tad katrs no mājniekiem iet un paceļ vienu šķīvi. Ja kāds uzceļ atslēgu, tas būs saimnieks, ja maizi, būs bagāts, ja zemi, tad mirs. /K. Corbiks, Jelgava./",
+  '10919':
+    "Jaungada naktī zem viena šķīvja jāpaliek laulības gredzens, zem otra ogle, zem trešā zeme, zem ceturtā nauda. Kas grib uzzināt savu likteni, tam divpadsmitos naktī viens no tiem šķīvjiem jāpaceļ. Ja zem tā ir nauda - tad būs bagātība, ja laulības gredzens - precības. /K. Corbiks, Kroņa-Vircava./",
+  '10921':
+    "Jauna gada naktī pareģo nākotni šādi: ņem četrus šķīvjus, zem tiem paliek maizi, kas nozīmē Dieva svētība, gredzenu - līgava vai līgavainis, atslēgu - saimnieks un skaliņu - zārks. Katram dalībniekam jāceļ trīs reiz, ko uzceļ, tas piepildās. /K. Briežkalns, Dole./",
+  '10924':
+    "Jaunā gadā jānoliek 4 tasītes. Zem pirmās noliek smiltis, zem otras maizi, zem trešās naudu un zem ceturtās gredzenu. Pēc tam viens iet celt šķīvīti augšā. Ja uzceļ pirmo šķīvīti, tad viņš mirs, ja otru, tad būs laba raža, ja trešo, tad paliks bagāts, bet ja ceturto, tad apprecēsies. /I. Ābele, Valle./",
   // Quoted for its last sentence, which is the apjumības wreath: «Pļāvējam
   // bija jānovij vaiņagi no pļaujamās labības, Jumja ņemot.» The rest of the
   // record is Skuja's long account of the custom, kept whole so the sentence
