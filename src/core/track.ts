@@ -1,13 +1,18 @@
 /**
  * Anonymous play counts, through the Umami script the page already loads
- * (stats.protu.lv, no cookies, no personal data). Six events, so that «how
+ * (stats.protu.lv, no cookies, no personal data). A few events, so that «how
  * many people finished» has a number behind it instead of a guess:
  *
  *   started        a hero was chosen and a run began
- *   first-stroke   the first sickle stroke, with seconds since the start
+ *   village        the opening narration is over, with seconds since the start
+ *   sickle-taken   the sickle came down from its hook
+ *   field-arrived  the rye field opened, with seconds since the start
+ *   first-stroke   the first stroke that cut any rye, with seconds since the start
  *   field-settled  how the field ended (leave / take / all / spare)
  *   bog-settled    what was handed over at the bog, and whether the riddles held
  *   finished       the tally came up, with minutes played and beliefs found
+ *   question       the one-tap answer on the last screen: whether the player
+ *                  knew who Jumis was before (knew / heard / new)
  *   avoti-opened   the sources page was opened, and from where
  *
  * Nothing here may ever break the game: no script, a blocker, a throw — all

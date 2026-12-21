@@ -105,6 +105,9 @@ export class Bag {
   private offBag: () => void;
   private offLang: () => void;
 
+  /** Items whose use the scene itself explains: no «touch what to use it on». */
+  readonly selfEvident = new Set<ItemId>();
+
   /**
    * Fired when the player uses the held item on the world. Return true if the
    * scene took the click (the item may stay in hand, to aim again); false puts
@@ -233,7 +236,9 @@ export class Bag {
     });
 
     scene.input.on('pointermove', (p: Phaser.Input.Pointer) => {
-      if (this.ghost) this.ghost.setPosition(p.worldX, p.worldY);
+      if (!this.ghost) return;
+      this.scene.tweens.killTweensOf(this.ghost);
+      this.ghost.setPosition(p.worldX, p.worldY);
     });
 
     // Drag straight out of the tray and onto the thing. With no cursor to
@@ -396,6 +401,7 @@ export class Bag {
     this.hideLabel();
     this.hideAside();
     if (!ghost) return;
+    this.scene.tweens.killTweensOf(ghost);
     this.scene.tweens.add({
       targets: ghost,
       x: this.root.x,
@@ -417,6 +423,38 @@ export class Bag {
     this.setHeld(null);
     this.hideLabel();
     this.hideAside();
+  }
+
+  /**
+   * Puts an item straight into the player's hand, resting at a point in the
+   * world until a pointer moves it. For a scene that has one obvious tool: the
+   * field, where going back to the bag for the sickle was a step nobody needs.
+   */
+  hand(id: ItemId, x: number, y: number): void {
+    if (!bag.has(id) || this.held === id) return;
+    this.take(id, true);
+    this.ghost?.setPosition(x, y);
+  }
+
+  /**
+   * The resting item swings to and fro, showing the gesture it wants, until
+   * the player moves or puts it back. A touch screen has no cursor, so this is
+   * the only place a phone player sees the motion before making it.
+   */
+  beckon(dx: number, dy: number): void {
+    const ghost = this.ghost;
+    if (!ghost) return;
+    this.scene.tweens.add({
+      targets: ghost,
+      x: ghost.x + dx,
+      y: ghost.y + dy,
+      duration: 1100,
+      hold: 150,
+      yoyo: true,
+      repeat: -1,
+      repeatDelay: 350,
+      ease: 'Sine.easeInOut',
+    });
   }
 
   /** Offers the held item to the scene at a point in the world. */
@@ -470,8 +508,11 @@ export class Bag {
     this.scene.tweens.add({ targets: this.teach, alpha: 0, duration: 160, ease: 'Quad.easeIn' });
   }
 
-  /** Takes an item out of the bag and into the player's hand. */
-  private take(id: ItemId): void {
+  /**
+   * Takes an item out of the bag and into the player's hand. `quiet` leaves out
+   * the line beside the bag, where the scene is already saying what to do.
+   */
+  private take(id: ItemId, quiet = false): void {
     if (!bag.has(id) || this.away.has(id)) return;
     // Set after the guard: an early return here used to leave the flag stuck
     // true and silence every bag-close for the rest of the run.
@@ -493,7 +534,7 @@ export class Bag {
     // chip stacked together was the pile the playtester ran into. The aside
     // below says the name and the verb in one line instead.
     this.hideLabel();
-    this.aside(fillLoc(items.inHand, ITEMS[id].name));
+    if (!quiet && !this.selfEvident.has(id)) this.aside(fillLoc(items.inHand, ITEMS[id].name));
   }
 
   private onKey(ev: KeyboardEvent): void {

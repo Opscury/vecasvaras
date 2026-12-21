@@ -79,6 +79,12 @@ export const TICEJUMI_VELU: Record<string, string> = {
     "Priekš kādiem pāra desmit gadiem Mārtiņu vakaru tā svētīja. Saimnieks ņēma gaili, nonesa uz zirgu stalli, piestājās pie viena zirga un apcēla gaili zirgam visapkārt riņķī, pret sauli, nevis pa saulei. Kad tas bija izdarīts pie visiem zirgiem, kas tai stallī atradās, tad saimnieks nokāva gaili, turēdams to pāri par sieku ar auzām un iztecinādams turpat tās asinis. Tās auzas ar asinīm izbēra silē, ka visi zirgi no tām dabūja ēst. Bet ar gaiļa asinaino galvu un kaklu apsmērēja staļļa stenderes un palodi, un uz durvīm uzvilka krustu. Tad pataisīja gaili namā gatavu ēšanai, ņēma plāceni un krūzi ar jaunu uzrūgušu alu, aiznesa visu atkal uz stalli un uzlika turpat uz plaukta, kas taisni tādēļ bija taisīts. Rītā agri priekš gaismas saimniekam ar visiem mājas puišiem vajadzēja stallī sanākt, turpat gaili un plāceni apēst un alu izdzert. Tāpat darīja lopu kūtī, tik tur kāva ne gaili, bet katrā kūtī vienu vistu, un saimniece līdz ar mājas meitiešiem apēda. /K. Šilings, 1832. g., Tirza./",
   '19480':
     "Mārtiņvakarā jāņem kukulis maizes un jāiet uz zirgu stalli. Tur jānokauj gailis un ar viņa asinīm jāaptraipa katra zirga kreisā pakaļkāja. Pēc tam maizes kukulis ar gaili jāapnes zirgiem apkārt, tad zirgiem nesitīsies nekāds ļaunums un viņus nejās lietuvēns. /L. Kārkliņa, Dzelzava./",
+  '19489':
+    "Mārtiņa vakarā jaunekļi pārģērbjas un staigā apkārt dāvanas lūgdami, kuras tad visi kopā nolietā. /A. Hūpelis, 1781./",
+  '19490':
+    "Mārtiņa vakarā, tad iet vīrieši pa ciemu, kažokus ļaunā pusē apgrieztus apģērbušies un apjozušies ar jostām no salmiem pītām, un arī tāda pate aste pakaļā; viņi tā iet bērnus baidīt, lai pātarus mācās un vecākiem klausa. /No Kolkas jūrmalas. \"Ziņas un stāsti par Dieva valstības lietām.\" IV, 1852. Aizliegts izd./",
+  '19497':
+    "Ja Mārtiņvakarā nāk Mārtiņbērni, tad pirmie nav laižami iekšā, jo tie nav īstie. /A. Bērziņa, Aloja./",
   '25524':
     "Rijā mēdz uzturēties velns; bērni vieni tāpēc bīstas rijā iet. /J. A. Jansons, Jelgava./",
   '25529':

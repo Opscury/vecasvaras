@@ -378,13 +378,15 @@ export const jumis = {
       'Rudzi stāv līdz krūtīm un gaida pļāvēju.',
       'The rye stands chest-high, waiting for a reaper.',
     ),
-    L(
-      // Sirpis, not izkapts: the tool in the bag is a sickle, not a scythe.
-      // Named here, because the being card has just said what a double ear is.
-      'Tur, labajā malā, viens stiebrs nes divas vārpas. Tā ir divvārpa, Jumis.',
-      'Over on the right, one stem carries two ears. That is a double ear, and that is Jumis.',
-    ),
   ],
+  /**
+   * Said when the blade first comes up to the island, just before the card
+   * that says who Jumis is. Until then nobody has asked.
+   */
+  found: L(
+    'Šeit viens stiebrs nes divas vārpas. Tā ir divvārpa, Jumis.',
+    'Here one stem carries two ears. That is a double ear, and that is Jumis.',
+  ),
   /** Said once the day's work is done and the one thing left standing is the point. */
   standing: [
     L(
@@ -1153,6 +1155,14 @@ export const tally = {
   shortCat: L('Kaķa uz sliekšņa nav.', 'There is no cat on the doorstep.'),
   /** Under the verdict: what was found, and that there is more coming. */
   beliefs: L('Atrasti ticējumi: {}.', 'Beliefs found: {}.'),
+  /** One question, one tap, asked once. Counted without anything about who answered. */
+  ask: L('Anonīms jautājums. Vai jau pirms spēles zināji, kas ir Jumis?', 'One anonymous question. Did you know who Jumis was before you played?'),
+  answers: {
+    knew: L('Zināju', 'I knew'),
+    heard: L('Kaut ko dzirdēju', 'I had heard of him'),
+    new: L('Nezināju', 'I did not'),
+  },
+  skip: L('Izlaist', 'Skip'),
   ch2: L('Otrā nodaļa «Veļu laiks» vēl top.', 'Chapter two, «Veļu laiks», is in the making.'),
 };
 

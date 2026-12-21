@@ -1,10 +1,10 @@
 /**
  * «Veļu laiks» — the records chapter two is built on.
  *
- * Chapter two (autumn, Miķeļi to Mārtiņi) is not playable yet. This is the
+ * Chapter two (three scenes, all on Mārtiņi) is not playable yet. This is the
  * list of Šmits records its scenes rest on, so that the scenes, «Avoti» and
  * the grant application all cite the same thing. Each record was read in full
- * at valoda.ailab.lv on 4 Dec 2026; the text is in `sources.ts`
+ * at valoda.ailab.lv on 4 Dec 2026 (19489, 19490 and 19497 on 22 Dec); the text is in `sources.ts`
  * (TICEJUMI_VELU) and `velulaiks.test.ts` fails if a quote here is not in it,
  * word for word.
  *
@@ -27,22 +27,25 @@ import { type Loc, L } from '../core/i18n';
 import { TICEJUMI_VELU } from './sources';
 
 /** Where chapter two will use a record. */
-export type VeluScene = 'mikeli' | 'rija' | 'mielasts' | 'martini' | 'laiks';
+export type VeluScene = 'mikeli' | 'rija' | 'martinberni' | 'mielasts' | 'martini' | 'laiks';
 
 export const VELU_SCENE_LABEL: Record<VeluScene, Loc> = {
-  mikeli: L('Miķeļi', 'Miķeļi (Michaelmas)'),
+  // No scene of its own since the plan put all three on Mārtiņi; kept as background.
+  mikeli: L('Miķeļi (fonam)', 'Miķeļi, Michaelmas (background)'),
   rija: L('Rija', 'The threshing barn'),
+  martinberni: L('Mārtiņbērni', 'The Mārtiņi mummers'),
   mielasts: L('Veļu mielasts', 'The feast for the dead'),
   martini: L('Mārtiņi', 'Mārtiņi (Martinmas)'),
   laiks: L('Veļu laiks sētā', 'The season on the farm'),
 };
 
 /** Region of the record, as far as the record itself says. */
-export type Region = 'zemgale' | 'kurzeme' | 'vidzeme' | 'latgale' | 'nav';
+export type Region = 'zemgale' | 'kurzeme' | 'kolka' | 'vidzeme' | 'latgale' | 'nav';
 
 export const REGION_LABEL: Record<Region, Loc> = {
   zemgale: L('Zemgale', 'Zemgale'),
   kurzeme: L('Kurzemes hercogiste', 'Duchy of Courland'),
+  kolka: L('Kurzeme', 'Courland'),
   vidzeme: L('Vidzeme', 'Vidzeme'),
   latgale: L('Latgale', 'Latgale'),
   nav: L('vieta nav minēta', 'place not given'),
@@ -200,7 +203,7 @@ export const VELU_RECORDS: readonly VeluRecord[] = [
       'Mārtiņu vakarā katra meita nober sauju graudu, istabā ienes gaili un palaiž: pie kuras čupiņas tas sāks ēst, tā pirmā apprecēsies.',
       'On Mārtiņi eve each girl pours out a handful of grain, a rooster is brought in and let go: whichever heap it starts on, that girl will be the first to marry.',
     ),
-    scenes: ['martini'],
+    scenes: ['martinberni'],
   },
 
   // ── The feast for the dead: the oldest accounts ─────────────────────────
@@ -213,8 +216,8 @@ export const VELU_RECORDS: readonly VeluRecord[] = [
     title: L('Saimnieks sauc veļus ar degošu skalu', 'The father calls the dead with a burning splinter'),
     quote: 'pārcirtis skalu ar cirvi uz sliekšņa',
     retold: L(
-      'Veļu laiks ilgst četras nedēļas no 29. septembra, un tajā nekuļ labību. Ēdienu noliek izslaucītā istabā, mājas tēvs ar degošu skalu sauc mirušos pie vārda. Kurš garu ierauga, drīz mirs. Beigās skalu uz sliekšņa pārcērt ar cirvi un garus sūta projām, «bet lai neiet pār tīrumiem».',
-      'The season lasts four weeks from 29 September, and no grain is threshed. Food is set out in a swept room, and the father of the house calls the dead by name with a burning splinter. Whoever sees a spirit will soon die. At the end the splinter is cut through on the threshold with an axe and the spirits sent away, “but not over the fields”.',
+      'Veļu laiks ilgst četras nedēļas no 29. septembra, un tajā nekuļ labību. Ēdienu noliek izslaucītā istabā, mājas tēvs ar degošu skalu skaļā balsī sauc mirušos vecākus, radus un draugus ēst un dzert. Kurš garu ierauga, drīz mirs. Beigās skalu uz sliekšņa pārcērt ar cirvi un garus sūta projām, «bet lai neiet pār tīrumiem».',
+      'The season lasts four weeks from 29 September, and no grain is threshed. Food is set out in a swept room, and the father of the house, a burning splinter in hand, calls loudly to his dead parents, kin and friends to come and eat and drink. Whoever sees a spirit will soon die. At the end the splinter is cut through on the threshold with an axe and the spirits sent away, “but not over the fields”.',
     ),
     scenes: ['mielasts'],
   },
@@ -392,6 +395,57 @@ export const VELU_RECORDS: readonly VeluRecord[] = [
     ),
     scenes: ['rija'],
     ldUnchecked: 'LD 31581',
+  },
+  {
+    no: '19490',
+    page: 'martd.htm',
+    place: 'Kolkas jūrmala',
+    region: 'kolka',
+    by: '«Ziņas un stāsti par Dieva valstības lietām» IV, 1852',
+    title: L('Vīrieši ļauno pusi apgrieztos kažokos', 'Men in coats turned inside out'),
+    quote: 'kažokus ļaunā pusē apgrieztus apģērbušies',
+    retold: L(
+      'Mārtiņa vakarā vīrieši iet pa ciemu ļauno pusi apgrieztos kažokos, ar pītām salmu jostām un salmu asti, un baida bērnus, lai tie mācās pātarus un klausa vecākiem.',
+      'On Mārtiņi eve men go through the village in coats turned inside out, with belts of plaited straw and a straw tail, and frighten the children so that they learn their prayers and obey their parents.',
+    ),
+    scenes: ['martinberni'],
+    caveat: L(
+      'Pieraksts no Kolkas jūrmalas, nevis no Zemgales. Iespiests 1852. gadā.',
+      'From the coast at Kolka, not from Zemgale. Printed in 1852.',
+    ),
+  },
+  {
+    no: '19489',
+    page: 'martd.htm',
+    place: 'A. Hūpelis, 1781',
+    region: 'nav',
+    by: 'A. Hūpelis, 1781',
+    title: L('Pārģērbušies jaunekļi lūdz dāvanas', 'Young men in disguise ask for gifts'),
+    quote: 'jaunekļi pārģērbjas un staigā apkārt dāvanas lūgdami',
+    retold: L(
+      'Mārtiņa vakarā jaunekļi pārģērbjas un staigā apkārt, lūgdami dāvanas, ko pēc tam visi kopā izlieto.',
+      'On Mārtiņi eve young men dress up and go about asking for gifts, which they then all use up together.',
+    ),
+    scenes: ['martinberni'],
+    caveat: L(
+      'Pierakstā vieta nav minēta; vai Hūpelis te raksta par latviešiem, vēl jāpārbauda.',
+      'The record gives no place; whether Hupel is writing about Latvians here is still to be checked.',
+    ),
+  },
+  {
+    no: '19497',
+    page: 'martd.htm',
+    place: 'Aloja',
+    region: 'vidzeme',
+    by: 'A. Bērziņa',
+    title: L('Pirmos Mārtiņbērnus nelaiž iekšā', 'The first Mārtiņi mummers are not let in'),
+    quote: 'pirmie nav laižami iekšā, jo tie nav īstie',
+    retold: L(
+      'Ja Mārtiņu vakarā nāk Mārtiņbērni, pirmos iekšā nelaiž, jo tie nav īstie.',
+      'If the Mārtiņi mummers come on Mārtiņi eve, the first ones are not to be let in, because they are not the real ones.',
+    ),
+    scenes: ['martinberni'],
+    caveat: L('Pieraksts no Vidzemes, nevis no Zemgales.', 'Recorded in Vidzeme, not in Zemgale.'),
   },
   {
     no: '19480',

@@ -36,7 +36,8 @@ stream. Those two holes are the whole design. Every encounter fills one, and
 how well you fill it is visible from the moment you walk back in.
 
 **Encounter one — Jumis, in the rye.** Daylight, flat Zemgale farmland, and a
-day's work: the sickle comes out of the bag and goes across the rye, and a sheaf
+day's work: the sickle is in hand from the first line and goes across the rye (a bare
+drag on the rye does it), Jumis is met when the blade reaches the double ear, and a sheaf
 count at the top of the frame rises as the field comes down. One stem carries two
 ears. The player decides when the day is done (*Pietiek*), and the field is read
 as it was left:

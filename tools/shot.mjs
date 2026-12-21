@@ -95,6 +95,28 @@ if (fs.existsSync(seedPath)) {
   }, seed);
 }
 
+// The counting script never leaves the machine: a stand-in for Umami's tracker
+// posts the same payload to the same address, and both are answered here. What
+// would have been counted is in `__umami` (Node side: `counted`) for a route to
+// check, and a test run is never mistaken for a player.
+const counted = [];
+await ctx.route('https://stats.protu.lv/**', (route) => {
+  if (route.request().url().endsWith('/script.js')) {
+    return route.fulfill({
+      contentType: 'text/javascript',
+      body: `window.__umami = [];
+        window.umami = { track: (name, data) => {
+          window.__umami.push({ name, data });
+          fetch('https://stats.protu.lv/api/send', { method: 'POST', body: JSON.stringify({ type: 'event', payload: { name, data } }) });
+        } };`,
+    });
+  }
+  const sent = JSON.parse(route.request().postData() ?? '{}').payload;
+  counted.push(sent);
+  console.log('COUNTED', JSON.stringify(sent));
+  return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' });
+});
+
 const page = await ctx.newPage();
 // A route fails if the page throws, as well as when one of its own checks does.
 const failures = [];
@@ -384,6 +406,16 @@ for (const step of steps) {
   if (typeof step === 'function') {
     try {
       await page.evaluate(step);
+    } catch (e) {
+      const msg = String(e.message ?? e).split('\n')[0];
+      console.log('FAIL:', msg);
+      failures.push(msg);
+      break;
+    }
+  } else if (step.drive) {
+    // A step run in Node, with the real mouse and touch of the browser.
+    try {
+      await step.drive(page, counted);
     } catch (e) {
       const msg = String(e.message ?? e).split('\n')[0];
       console.log('FAIL:', msg);

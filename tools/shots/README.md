@@ -12,6 +12,10 @@ A script is a list of steps. A step is one of:
   in the file and has to look the live scene up for itself (through `__h`);
 - `{ wait: ms }` — advances the game clock by exactly that much;
 - `{ shot: 'name' }` — renders one frame and saves it;
+- `{ drive: async (page, counted) => {} }` — runs in Node with the Playwright page, for real
+  pointer events (`_hand.mjs`: `tap`, `drag`, `field`; `TOUCH=1` sends fingers instead of a
+  mouse). `counted` lists the visit-counter events sent so far. The counter itself is stubbed
+  in every route, so test runs never reach the real numbers;
 - `{ grab: 'name' }` — saves the next download the page makes (the share card).
 
 The game clock is stepped by hand, not by requestAnimationFrame: software WebGL
@@ -57,6 +61,9 @@ and exits non-zero, so a route can gate a push.
 | `run` | a whole first year from a fresh install, into the next year |
 | `tithe`, `spare`, `take`, `greed`, `jumisloaf` | the four field endings, and the Jumis loaf at the bog |
 | `endings` | all four field reckoning cards in a row |
+| `opening` | **pass/fail** — title to the first stroke with real taps: how many, that a bare drag cuts, and every counted step on the way |
+| `hands` | **pass/fail** — all four field endings by hand, the ear never reached, the sickle put away; run it with `TOUCH=1` too |
+| `question` | **pass/fail** — the end screen's one question: counted once, a double tap harmless, not asked again |
 | `keys`, `keys-all` | the field by keyboard only, including the cut ear |
 | `yard` | home from the field: the granary, the carving, Anna threshing the cart |
 | `after`, `after-take` | walking back out to the field as it was left |

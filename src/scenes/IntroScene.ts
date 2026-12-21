@@ -13,6 +13,7 @@ import { StreamScene } from './StreamScene';
 import { CHIMNEYS } from './villageArt';
 import { audio } from '../core/audio';
 import { showHowTo } from '../ui/Primer';
+import { secondsIn, track } from '../core/track';
 
 /** Opening narration over a slow push into the village. */
 export class IntroScene extends Phaser.Scene {
@@ -88,6 +89,7 @@ export class IntroScene extends Phaser.Scene {
     state.set('introSeen', true);
     this.narration.dismiss();
     if (this.handingOver || isLeaving(this)) return;
+    track('village', { seconds: secondsIn() });
     // The intro is already standing in the village. Inking the frame black
     // and opening it again on the very same painting was a fade to nowhere,
     // so the picture settles where the village draws it and the village takes

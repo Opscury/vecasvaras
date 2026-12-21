@@ -7,8 +7,10 @@
  * those is a missing sentence, not a missing mechanic. So:
  *
  *   howTo   — one card before the opening narration: what the game is
- *   beings  — one card before each encounter: who you are about to meet,
- *             what people believed about them, and what the choice is
+ *   beings  — one card in each encounter: who this is, what people believed
+ *             about them, and what the choice is. The Devil's comes before the
+ *             bog; Jumis's when the blade reaches the double ear, because
+ *             before the first stroke nobody has a question for it to answer
  *   belief  — after each encounter, the ticējums that fits what you did,
  *             shown as a card rather than only a toast
  *   confirm — the double ear asks before it is tied or pulled
@@ -38,9 +40,11 @@ export const howTo = {
 };
 
 export const beings = {
-  kicker: L('Pirms ceļa', 'Before you go'),
-  ok: L('Iet', 'Go'),
   jumis: {
+    // Opened in the middle of the reaping, when the blade reaches the double
+    // ear, so it is not a «before you go» card.
+    kicker: L('Divvārpa', 'The double ear'),
+    ok: L('Tālāk', 'Next'),
     title: L('Jumis', 'Jumis, the harvest spirit'),
     body: L(
       'Latviešu ticējumos Jumis ir labības svētība, gars, kas dzīvo laukā. Divas vārpas uz viena stiebra arī sauca par Jumi.\n\nPļaujas beigās Jumim atstāja mazu nenopļautu saliņu un vārpas sasēja mezglā. Pēc tam Jumja vārpu nesa mājās un glabāja klētī.\n\nPierakstos dara abus, vienu pēc otra. Te tev būs jāizvēlas viens: atstāt viņu laukam vai ņemt līdzi.',
@@ -52,6 +56,8 @@ export const beings = {
     ),
   },
   velns: {
+    kicker: L('Pirms ceļa', 'Before you go'),
+    ok: L('Iet', 'Go'),
     title: L('Velns', 'Velns, the Devil'),
     body: L(
       'Latviešu teikās velns nav nekāds briesmonis. Viņš ir viltnieks, kas mīl darījumus un mīklas, un gudrs cilvēks viņu var apmānīt.\n\nViņš sola uzcelt tiltu vienā naktī, bet gaiļa dziesma viņu pārtrauc un padzen.\n\nNeej tukšām rokām. Ar to, kas tev kulē, var samaksāt, un ne tikai vienā veidā.',

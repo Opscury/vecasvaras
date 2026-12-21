@@ -63,4 +63,12 @@ describe('Veļu laiks — chapter two records', () => {
     expect(rij?.pending?.lv).toContain('LD 31581');
     expect(TICEJUMI_VELU['25529']).toContain('LD 31581');
   });
+
+  it('backs the mummers scene, and does not say «by name» where the record does not', () => {
+    const mummers = VELU_RECORDS.filter((r) => r.scenes.includes('martinberni')).map((r) => r.no);
+    for (const no of ['19489', '19490', '19497']) expect(mummers).toContain(no);
+    const call = VELU_RECORDS.find((r) => r.no === '32509')!;
+    expect(call.retold.lv).not.toContain('pie vārda');
+    expect(call.retold.en).not.toContain('by name');
+  });
 });

@@ -3,7 +3,7 @@ export default [
   () => __h.start('Jumis'),
   { wait: 2200 },
   { shot: 'daina' },
-  () => __h.card('Jumis'),
+  { wait: 10 },
   { wait: 1400 },
   () => __h.next('Jumis'),
   { wait: 900 },

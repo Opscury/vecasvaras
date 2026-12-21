@@ -203,7 +203,7 @@
 
       /* ── chapter 2 ─────────────────────────────────── */
       .velu { position: relative; }
-      .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+      .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: step; }
       .steps li { position: relative; padding: 2.2rem 1.4rem 0 0; }
       .steps li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--rule); }
       .steps li::after { content: ''; position: absolute; top: -5px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--night); border: 2px solid var(--ember); }
@@ -256,7 +256,6 @@
         .scene:nth-child(even) figure { order: 0; }
         .year, .sources { grid-template-columns: 1fr; }
         .ring { max-width: 440px; }
-        .steps { grid-template-columns: 1fr 1fr; row-gap: 2.4rem; }
       }
       @media (max-width: 600px) {
         body { font-size: 1.0625rem; }
@@ -390,7 +389,7 @@
               <div>
                 <h3><span lang="lv">Ciems atceras</span><span lang="en">The village remembers</span></h3>
                 <p>
-                  <span lang="lv">Ciemā ir divi tukšumi: klēts bez jumta un salauzts tilts. Katra sastapšanās vienu no tiem aizpilda, un cik labi, to redz, tiklīdz atgriezies. Annas māte izkuļ tavu vezumu, un uz galda nonāk tik maizes, cik tu esi pelnījis.</span>
+                  <span lang="lv">Ciemā ir divi tukšumi: klēts vietā tikai pamati un salauzts tilts. Katra sastapšanās vienu no tiem aizpilda, un cik labi, to redz, tiklīdz atgriezies. Annas māte izkuļ tavu vezumu, un uz galda nonāk tik maizes, cik tu esi pelnījis.</span>
                   <span lang="en">The village has two gaps: a granary with no roof and a broken bridge. Each encounter fills one of them, and how well shows the moment you walk back in. Old Anna threshes your cart, and the table gets as much bread as you earned.</span>
                 </p>
               </div>
@@ -448,7 +447,7 @@
                 </li>
                 <li data-ch="2" tabindex="0">
                   <span class="n">2</span><h3>Veļu laiks</h3>
-                  <span class="when"><span lang="lv">Miķeļi → Mārtiņi · veļi un rijas gars</span><span lang="en">Michaelmas → Martinmas · the dead and the spirit of the drying barn</span></span>
+                  <span class="when"><span lang="lv">Mārtiņi · Rijas dievs, Mārtiņbērni un veļi</span><span lang="en">Martinmas · the god of the drying barn, the mummers and the dead</span></span>
                   <span class="state"><span lang="lv">Top</span><span lang="en">In the making</span></span>
                 </li>
                 <li data-ch="3" tabindex="0">
@@ -544,38 +543,32 @@
             <span class="tag" style="color:var(--ember)"><span lang="lv">2. nodaļa · top</span><span lang="en">Chapter 2 · in the making</span></span>
             <h2>Veļu laiks</h2>
             <p>
-              <span lang="lv">Rudens no Miķeļiem līdz Mārtiņiem. Labība ir zem jumta, rija kurinās, un vakaros jābūt klusiem, jo mājās nāk veļi. Spēlētājs sauc mirušos vārdā, klāj viņiem galdu un no rīta izvada.</span>
-              <span lang="en">Autumn, from Michaelmas to Martinmas. The grain is under the roof, the drying barn is fired, and the evenings must be quiet, because the dead come home. The player calls the dead by name, lays the table for them and sends them off in the morning.</span>
+              <span lang="lv">Viena diena un nakts Mārtiņos, novembrī. Rijā izkuļ pēdējo labību, un vakaros nerunā skaļi, jo mājās nāk veļi. Spēlētājs sauc mirušos vārdā pie klāta galda un no rīta viņus izvada.</span>
+              <span lang="en">One day and night at Martinmas, in November. The last grain is threshed in the drying barn, and nobody talks loudly in the evenings, because the dead come home. The player calls the dead by name to a laid table and sends them off in the morning.</span>
             </p>
           </div>
           <ol class="steps">
             <li>
               <span class="tag"><span lang="lv">1. aina</span><span lang="en">Scene 1</span></span>
-              <h3>Miķeļi</h3>
-              <p><span lang="lv">Ražas svētki. Saimnieks sēž galda galā ar vārpu vainagu, un pirmais kumoss nonāk zem galda Jumim.</span><span lang="en">The harvest feast. The master sits at the head of the table in a wreath of ears, and the first bite goes under the table for Jumis.</span></p>
-              <small>Šmits 11995</small>
+              <h3><span lang="lv">Rija</span><span lang="en">The drying barn</span></h3>
+              <p><span lang="lv">Mārtiņu rīts. Izkuļ pēdējo labību, un Rijas dievam uz krāsns pienākas pirmā tiesa, pirms kāds cits ir ēdis.</span><span lang="en">The morning of Martinmas. The last grain is threshed, and the god of the barn is owed the first share, set on the oven before anyone else has eaten.</span></p>
+              <small>Šmits 32546 · Rundāle</small>
             </li>
             <li>
               <span class="tag"><span lang="lv">2. aina</span><span lang="en">Scene 2</span></span>
-              <h3><span lang="lv">Rija</span><span lang="en">The drying barn</span></h3>
-              <p><span lang="lv">Rijas kurināšana un kūlējs jeb Rijas dievs aiz krāsns, kam pienākas sava daļa.</span><span lang="en">Firing the drying barn, and the thresher god behind the oven, who is owed his share.</span></p>
-              <small>Šmits 32546 · Rundāle</small>
+              <h3><span lang="lv">Mārtiņbērni</span><span lang="en">The Martinmas mummers</span></h3>
+              <p><span lang="lv">Krēslā pie durvīm klauvē trīs pārģērbušies nācēji. Pirmos iekšā nelaiž, «jo tie nav īstie», un spēlētājam jāizprot, kurš no trim ir velns.</span><span lang="en">At dusk three callers in disguise knock at the door. The first are not to be let in, “because they are not the real ones”, and the player has to work out which of the three is the Devil.</span></p>
+              <small>Šmits 19490, 19497</small>
             </li>
             <li>
               <span class="tag"><span lang="lv">3. aina</span><span lang="en">Scene 3</span></span>
               <h3><span lang="lv">Veļu mielasts</span><span lang="en">The feast of the dead</span></h3>
-              <p><span lang="lv">Galds mirušajiem. Katrs jāsauc vārdā, un kam pie galda kura vieta, tas spēlētājam jāatmin pēc pazīmēm.</span><span lang="en">A table for the dead. Each must be called by name, and the player works out from small signs whose place is whose.</span></p>
-              <small>Šmits 32512, 32542</small>
-            </li>
-            <li>
-              <span class="tag"><span lang="lv">4. aina</span><span lang="en">Scene 4</span></span>
-              <h3>Mārtiņi</h3>
-              <p><span lang="lv">Veļus izvada pa ceļu, ne pāri laukiem. Veļu laiks beidzas, un sākas ziema.</span><span lang="en">The dead are sent off along the road, not across the fields. The time of the dead ends and winter begins.</span></p>
-              <small>Šmits 32521, 32509</small>
+              <p><span lang="lv">Nakts un rīts, galvenā aina. Spēlētājs pēc sīkām zīmēm atmin, kam pie galda kura vieta, sauc mirušos vārdā un no rīta izvada pa ceļu, ne pāri laukiem.</span><span lang="en">Night and morning, the main scene. From small signs the player works out whose place is whose, calls the dead by name and in the morning sends them off along the road, not across the fields.</span></p>
+              <small>Šmits 32542, 32512, 32521</small>
             </li>
           </ol>
           <div class="release">
-            <span><strong><span lang="lv">Ap 25 minūtēm</span><span lang="en">About 25 minutes</span></strong></span>
+            <span><strong><span lang="lv">Ap 20 minūtēm</span><span lang="en">About 20 minutes</span></strong></span>
             <span><span lang="lv">Latviski un angliski</span><span lang="en">Latvian and English</span></span>
             <span><span lang="lv">Darba lapa skolotājiem</span><span lang="en">A worksheet for teachers</span></span>
             <span><span lang="lv">Plānotais iznākšanas laiks: <strong>2027. gada 10. novembris, Mārtiņi</strong></span><span lang="en">Planned release: <strong>10 November 2027, Martinmas</strong></span></span>
@@ -602,14 +595,14 @@
               <span class="tag"><b>○</b> <span lang="lv">2026, dec. – 2027, janv.</span><span lang="en">Dec 2026 – Jan 2027</span></span>
               <div>
                 <h3><span lang="lv">Pirmie spēlētāji ārpus ģimenes (plānots)</span><span lang="en">First players outside the family (planned)</span></h3>
-                <p><span lang="lv">Plānots izmēģinājums skolas klasē un tiešsaistē, ar anonīmu anketu spēles beigās. Otrās nodaļas avotu saraksts ir gatavs konsultācijai ar folkloristiem.</span><span lang="en">Planned: a classroom playtest and an online one, with an anonymous form at the end of the game. The chapter two source list is ready for a folklorist to review.</span></p>
+                <p><span lang="lv">Plānots izmēģinājums skolas klasē un tiešsaistē. Spēles beigās ir viens anonīms jautājums. Otrās nodaļas avotu saraksts ir gatavs konsultācijai ar folkloristiem.</span><span lang="en">Planned: a classroom playtest and an online one. The game ends with one anonymous question. The chapter two source list is ready for a folklorist to review.</span></p>
               </div>
             </li>
             <li>
               <span class="tag"><b>○</b> <span lang="lv">2027, apr.–okt.</span><span lang="en">Apr–Oct 2027</span></span>
               <div>
                 <h3><span lang="lv">Otrās nodaļas izstrāde</span><span lang="en">Making chapter two</span></h3>
-                <p><span lang="lv">Avotu pārbaude, scenārijs un teksts, četras ainas, izmēģinājumi ar spēlētājiem trīs kārtās, arī divās skolas klasēs.</span><span lang="en">Checking sources, script and text, four scenes, three rounds of playtests including two school classes.</span></p>
+                <p><span lang="lv">Avotu pārbaude, scenārijs un teksts, trīs ainas, mīklas izmēģinājums uz papīra ar pieciem spēlētājiem un nodaļas izmēģinājumi divās skolas klasēs.</span><span lang="en">Checking sources, script and text, three scenes, a paper test of the puzzle with five players and playtests of the chapter in two school classes.</span></p>
               </div>
             </li>
             <li>
@@ -667,7 +660,7 @@
 
     <footer>
       <div class="wrap">
-        <span><span lang="lv">«Senciems» ir bez maksas, bez reklāmām un bez reģistrācijas. Spēle anonīmi skaita, cik tālu spēlētāji tiek. Sīkdatņu un personas datu nav.</span><span lang="en">Senciems is free, with no ads and no sign-up. The game counts anonymously how far players get. No cookies, no personal data.</span></span>
+        <span><span lang="lv">«Senciems» ir bez maksas, bez reklāmām un bez reģistrācijas. Spēle anonīmi skaita, cik tālu spēlētāji tiek, un atbildi uz vienu jautājumu beigās. Sīkdatņu un personas datu nav.</span><span lang="en">Senciems is free, with no ads and no sign-up. The game counts anonymously how far players get, and the answer to one question at the end. No cookies, no personal data.</span></span>
         <nav>
           <a href="../"><span lang="lv">Spēle</span><span lang="en">The game</span></a>
           <a href="../avoti/"><span lang="lv">Avoti</span><span lang="en">Sources</span></a>

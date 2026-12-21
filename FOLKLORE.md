@@ -195,8 +195,9 @@ put in the book — and nothing in the book claims them.
 ## Cards (October 2026, after the family playtest)
 
 Players finished the demo without knowing who Jumis or the Devil were. Each
-encounter now opens with a «Pirms ceļa» card (`src/content/primer.ts`) that
-**retells** the records in plain words — it is the game talking, not a
+encounter now has a card (`src/content/primer.ts`): «Pirms ceļa» before the bog,
+and since 22 Dec 2026 «Divvārpa» in the field, when the blade reaches the double
+ear. The card **retells** the records in plain words — it is the game talking, not a
 quotation, and it says so in «Avoti» (`karte:jumis`, `karte:velns`).
 
 | Card | Rests on | The game's own wording |
@@ -215,8 +216,8 @@ Gailis or Velna tilts after the bog.
 Chapter two is not playable yet. Its records are in `src/content/velulaiks.ts`
 (one entry per Šmits number: place, collector, short verbatim quote, LV/EN
 retelling, which scene it backs, and any caution), with the full text of each
-in `sources.ts` → `TICEJUMI_VELU`. All 23 were read again in full at
-valoda.ailab.lv on **4 Dec 2026**; `velulaiks.test.ts` fails if a quote drifts.
+in `sources.ts` → `TICEJUMI_VELU`. Of the 26, 23 were read again in full at
+valoda.ailab.lv on **4 Dec 2026** and 19489, 19490, 19497 (the Mārtiņi mummers) on **22 Dec 2026**; `velulaiks.test.ts` fails if a quote drifts.
 Scenes import by number: `veluEntry('32546')`.
 
 They are listed on `/avoti/#velu-laiks` as a separate section, not counted
@@ -235,6 +236,8 @@ oven), 32502 Vecumnieki, 32500 Lielplatone, 32489 Kroņa-Vircava, 32568 and
 | 32517, 32518 | Latin Jesuit reports **from Latgale**, 1598 and 1606; quoted only through Šmits' Latvian translation, as an outsider's account |
 | 32521 | Einhorn 1649, the oldest. That he wrote it in Jelgava is **not confirmed**; the game does not claim it |
 | 32591 Veļu māte | One record (Biksere, Vidzeme): mentioned, never shown |
+| 19489, 19490, 19497 | The callers in disguise are not from Zemgale: no place given (Hupel, 1781), the coast at Kolka (1852), Aloja. Whether Hupel means Latvians is **not confirmed** |
+| 32509 | Calls the dead loudly with a burning splinter, but does **not** say by name; that is 32521, 32512, 32531 |
 | 19479, 19480 | Vidzeme; the rooster at Mārtiņi is told, not shown |
 | 25529 «Nāc ārā, rijnieciņ» | A daina Šmits prints as LD 31581; **number not checked at dainuskapis.lv**. Naming the rooster «rijnieks» is the game's own |
 

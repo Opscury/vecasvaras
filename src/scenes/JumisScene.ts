@@ -13,6 +13,7 @@ import {
 } from '../core/rules';
 import { COV, CROP_TOP, type Ellipse, FieldCover, inEllipse } from '../core/field';
 import { lore } from '../core/lore';
+import { once } from '../core/once';
 import { Layout, Palette, Timing } from '../core/theme';
 import { Narration } from '../ui/Narration';
 import { Hotspot } from '../ui/Hotspot';
@@ -37,9 +38,11 @@ import { audio } from '../core/audio';
 /**
  * Encounter one — Jumis, the harvest spirit, in a Zemgale rye field.
  *
- * You take your grandfather's sickle and sweep it across the rye, and the
- * field goes down under your hand, swath by swath, counted in sheaves above it.
- * The one thing standing in it is the double ear.
+ * Your grandfather's sickle is in your hand; you sweep it across the rye, and
+ * the field goes down swath by swath, counted in sheaves above it. The one
+ * thing standing in it is the double ear. The first time the blade comes up to
+ * it, the work stops and the card says who Jumis is — then, not on arrival:
+ * reaping needs no explaining, and the choice is seconds away instead of minutes.
  *
  * The harvest ends when the player says it does. What they left decides it:
  *
@@ -105,7 +108,17 @@ const GESTURE_MIN = 50;
 /** How long the ear waits for a hand before the list is offered instead. */
 const LIST_AFTER_MS = 20000;
 
-type Phase = 'arrive' | 'cutting' | 'deciding' | 'gesture' | 'resolved' | 'after';
+/**
+ * How near the blade may come before the double ear stops it, the first time.
+ * Wider than the tuft, so the stroke halts beside the island, not in it.
+ */
+const ISLAND: Ellipse = { x: 1600, y: 570, rx: 215, ry: 180 };
+/** The sickle painted into the stubble at the bottom left. People reach for it. */
+const PAINTED_SICKLE = { x: 385, y: 985, w: 440, h: 140 } as const;
+/** Where the sickle waits in the hand before the first stroke, and how it swings. */
+const SICKLE_REST = { x: 620, y: 600, dx: 420, dy: 40 } as const;
+
+type Phase = 'arrive' | 'cutting' | 'meeting' | 'deciding' | 'gesture' | 'resolved' | 'after';
 
 export class JumisScene extends Phaser.Scene {
   private narration!: Narration;
@@ -117,6 +130,8 @@ export class JumisScene extends Phaser.Scene {
   private phase: Phase = 'arrive';
   /** The first stroke of this visit has been counted. */
   private struck = false;
+  /** Who Jumis is has been said: the card has been up, in this run or on this visit. */
+  private met = false;
 
   /** The cut field, revealed by a mask the player paints with the blade. */
   private cutImg!: Phaser.GameObjects.Image;
@@ -173,6 +188,7 @@ export class JumisScene extends Phaser.Scene {
     audio.ambient('field');
 
     this.struck = false;
+    this.met = once.has('being:jumis');
     // Phaser reuses this instance on every visit, so every field starts over.
     this.spots = [];
     this.phase = after ? 'after' : 'arrive';
@@ -267,6 +283,7 @@ export class JumisScene extends Phaser.Scene {
         this.cancelList();
         return;
       }
+      if (!holding && !over.length && this.reach(p.worldX, p.worldY)) return;
       if (!holding && !over.length) {
         this.narration.mutter(this.phase === 'cutting' ? [items.cutPrompt] : jumis.nothing);
       }
@@ -320,6 +337,9 @@ export class JumisScene extends Phaser.Scene {
     });
 
     this.bagUi = new Bag(this);
+    // «Sweep the sickle across the rye» is already up; a second line telling
+    // the player to touch something contradicted it.
+    this.bagUi.selfEvident.add('sickle');
     // The standing instruction follows the sickle in and out of the hand.
     this.events.on(BAG_HELD, () => {
       if (this.phase === 'cutting') this.prompt?.restand(this.cutPrompt());
@@ -335,9 +355,8 @@ export class JumisScene extends Phaser.Scene {
     }
 
     this.swayStalk();
-    DainaCard.open(this, 'jumis', () => {
-      showBeing(this, 'jumis', () => this.narration.say(jumis.arrive, () => this.beginCut()));
-    });
+    track('field-arrived', { seconds: secondsIn() });
+    DainaCard.open(this, 'jumis', () => this.narration.say(jumis.arrive, () => this.beginCut()));
   }
 
   update(): void {
@@ -386,6 +405,11 @@ export class JumisScene extends Phaser.Scene {
     }
     if (y < HORIZON) {
       this.tell(items.cutWrongPlace);
+      return true;
+    }
+    // The boundary stone stays readable with the blade in hand.
+    if (Math.abs(x - HINT_STONE.x) < HINT_STONE.w / 2 && Math.abs(y - HINT_STONE.y) < HINT_STONE.h / 2) {
+      this.readStone();
       return true;
     }
     // A press opens a stroke — which is what lets a deliberate press on the
@@ -494,6 +518,8 @@ export class JumisScene extends Phaser.Scene {
   private beginCut(): void {
     this.narration.hide();
     this.phase = 'cutting';
+    this.bagUi.hand('sickle', SICKLE_REST.x, SICKLE_REST.y);
+    this.bagUi.beckon(SICKLE_REST.dx, SICKLE_REST.dy);
     this.prompt.show(this.cutPrompt());
     this.tally.set(0, false);
     this.tally.show();
@@ -507,12 +533,65 @@ export class JumisScene extends Phaser.Scene {
         h: HINT_STONE.h,
         label: jumis.hintStone.label,
         guard: () => !this.bagUi.holding,
-        onClick: () => {
-          this.narration.flash(jumis.hintStone.text);
-          lore.unlock('jumis');
-        },
+        onClick: () => this.readStone(),
       }),
     );
+  }
+
+  private readStone(): void {
+    this.narration.flash(jumis.hintStone.text);
+    lore.unlock('jumis');
+  }
+
+  /**
+   * A bare hand on the field. With the sickle put away, a press on the rye
+   * takes it up again and starts the stroke, and a press on the one painted
+   * into the stubble picks it up. Sending the player to the bag for the only
+   * tool there is here was the last thing between them and the first stroke.
+   */
+  private reach(x: number, y: number): boolean {
+    if (this.phase !== 'cutting' || y < HORIZON || this.tally.enoughContains(x, y)) return false;
+    this.bagUi.hand('sickle', x, y);
+    if (this.bagUi.holding !== 'sickle') return false;
+    const s = PAINTED_SICKLE;
+    if (Math.abs(x - s.x) < s.w / 2 && Math.abs(y - s.y) < s.h / 2) return true;
+    this.strokeFrom = { x, y };
+    this.strike(x, y);
+    this.protectTuft();
+    return true;
+  }
+
+  /**
+   * The blade has come up to the double ear for the first time (or the day was
+   * called done without it): the work stops, and the card says who this is.
+   */
+  private meetJumis(then: () => void): void {
+    this.met = true;
+    this.phase = 'meeting';
+    this.lastSample = null;
+    this.strokeFrom = null;
+    this.bagUi.putBack();
+    this.prompt.hide(150);
+    this.tally.setEnough(false);
+    this.enoughSpot?.setEnabled(false);
+    audio.play('chime', { volume: 0.4 });
+    this.shakeEar();
+    this.narration.say([jumis.found], () => {
+      this.narration.hide();
+      showBeing(this, 'jumis', then);
+    });
+  }
+
+  /** Back to work after something stopped it, with the sickle in hand again. */
+  private resumeCut(): void {
+    this.narration.hide();
+    this.phase = 'cutting';
+    this.bagUi.hand('sickle', 1100, 640);
+    this.prompt.show(this.cutPrompt());
+    if (!this.enoughSpot) return;
+    this.tally.setEnough(true);
+    this.enoughSpot.setEnabled(true);
+    this.enoughSpot.zone.disableInteractive();
   }
 
   /**
@@ -548,17 +627,27 @@ export class JumisScene extends Phaser.Scene {
   /** One swing of the blade at a point in the field. */
   private strike(x: number, y: number): void {
     if (this.phase !== 'cutting' || y < HORIZON) return;
+    if (!this.met && inEllipse(ISLAND, x, y)) {
+      this.meetJumis(() => {
+        this.resumeCut();
+        // The card has said what is at stake; this is the warning itself.
+        this.titheWarned = true;
+        this.lastWarn = this.time.now;
+        this.prompt.flash(jumis.titheWarn, 3200);
+      });
+      return;
+    }
     if (inEllipse(EAR, x, y)) {
       this.strikeEar();
       return;
     }
-    if (!this.struck) {
-      this.struck = true;
-      track('first-stroke', { seconds: secondsIn() });
-    }
     this.revealSky();
     this.paint(x, y);
     if (this.cover.stamp(x, y, SWATH_W, SWATH_H) > 0) {
+      if (!this.struck) {
+        this.struck = true;
+        track('first-stroke', { seconds: secondsIn() });
+      }
       this.lastCutAt = this.time.now;
       this.swish();
       this.scatter(x, y);
@@ -617,6 +706,10 @@ export class JumisScene extends Phaser.Scene {
     this.lastWarn = now;
     this.titheWarned = true;
     this.prompt.flash(jumis.titheWarn, 2400);
+    this.shakeEar();
+  }
+
+  private shakeEar(): void {
     this.tweens.killTweensOf(this.stalk);
     this.tweens.add({
       targets: this.stalk,
@@ -783,6 +876,14 @@ export class JumisScene extends Phaser.Scene {
    */
   private finishCut(): void {
     if (this.phase !== 'cutting') return;
+    if (!this.met) {
+      // Nobody decides about Jumis without having been told who he is.
+      this.meetJumis(() => {
+        this.phase = 'cutting';
+        this.finishCut();
+      });
+      return;
+    }
     this.phase = 'deciding';
     this.bagUi.putBack();
     this.prompt.hide(250);
@@ -796,14 +897,7 @@ export class JumisScene extends Phaser.Scene {
       this.narration.ask(jumis.spareAsk, [
         {
           label: jumis.spareChoices.more,
-          onPick: () => {
-            this.narration.hide();
-            this.phase = 'cutting';
-            this.prompt.show(this.cutPrompt());
-            this.tally.setEnough(true);
-            this.enoughSpot?.setEnabled(true);
-            this.enoughSpot?.zone.disableInteractive();
-          },
+          onPick: () => this.resumeCut(),
         },
         { label: jumis.spareChoices.stop, onPick: () => this.resolve('spare') },
       ]);

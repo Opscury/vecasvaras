@@ -1,3 +1,4 @@
+import { secondsIn, track } from '../core/track';
 import { applyGrade } from '../fx/GradePipeline';
 import Phaser from 'phaser';
 import { type Loc } from '../core/i18n';
@@ -605,6 +606,7 @@ export class VillageScene extends Phaser.Scene {
         this.narration.say([items.shed.withSickle, items.shed.tookIt], () => {
           this.bagUi.fly('item-sickle', SHED.x, SHED.y);
           bag.add('sickle');
+          track('sickle-taken', { seconds: secondsIn() });
           this.objective.refresh();
         });
       },

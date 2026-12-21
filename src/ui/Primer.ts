@@ -29,7 +29,7 @@ export function showHowTo(scene: Phaser.Scene, onDone: () => void): void {
 }
 
 /**
- * Who the player is about to meet, once per run (a new game shows it again:
+ * Who the player is about to meet, or has just come up to, once per run (a new game shows it again:
  * it is teaching, like the bag's card).
  */
 export function showBeing(scene: Phaser.Scene, key: 'jumis' | 'velns', onDone: () => void): void {
@@ -39,11 +39,11 @@ export function showBeing(scene: Phaser.Scene, key: 'jumis' | 'velns', onDone: (
   }
   const b = beings[key];
   new Notice(scene, {
-    kicker: beings.kicker,
+    kicker: b.kicker,
     title: b.title,
     body: b.body,
     note: b.note,
-    ok: beings.ok,
+    ok: b.ok,
     icon: firstLoaded(scene, BEING_ICON[key]),
     onClose: onDone,
   });

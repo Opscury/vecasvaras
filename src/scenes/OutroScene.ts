@@ -1,3 +1,4 @@
+import { once } from '../core/once';
 import Phaser from 'phaser';
 import { beloved } from '../content/beloved';
 import { fillLoc, i18n, L, t, type Loc } from '../core/i18n';
@@ -51,6 +52,8 @@ export class OutroScene extends Phaser.Scene {
   private narration!: Narration;
   /** The "start over" button is up and can be pressed. */
   private canGoOn = false;
+  /** Puts the end screen's question away without an answer, while it is up. */
+  private skipQuestion: (() => void) | null = null;
   /** The who-are-you card is up for the next year. */
   private picking = false;
 
@@ -62,6 +65,7 @@ export class OutroScene extends Phaser.Scene {
     audio.ambient('village');
 
     this.canGoOn = false;
+    this.skipQuestion = null;
     this.picking = false;
     fadeIn(this, Timing.fade * 2);
     makeBlob(this);
@@ -91,7 +95,13 @@ export class OutroScene extends Phaser.Scene {
     this.input.on('pointerdown', () => this.narration.advance());
 
     this.input.keyboard?.on('keydown', (ev: KeyboardEvent) => {
-      if (ignoreKey(this, ev) || !isAdvanceKey(ev) || !this.canGoOn) return;
+      if (ignoreKey(this, ev) || !isAdvanceKey(ev)) return;
+      if (this.skipQuestion) {
+        markHandled(ev);
+        this.skipQuestion();
+        return;
+      }
+      if (!this.canGoOn) return;
       markHandled(ev);
       this.playAgain();
     });
@@ -383,25 +393,51 @@ export class OutroScene extends Phaser.Scene {
       }
     };
     // On pointerup, so the browser counts it as the player's own click.
+    // Each waits until the row has fully come up: it takes the question's place,
+    // and the second half of a double tap on an answer lands on it.
     srcBtn.txt.on('pointerup', () => {
+      if (!this.canGoOn) return;
       track('avoti-opened', { from: 'end' });
       open(AVOTI_PATH);
     });
-    aboutBtn.txt.on('pointerup', () => open('./par/'));
-    next.txt.on('pointerdown', () => this.playAgain());
+    aboutBtn.txt.on('pointerup', () => {
+      if (this.canGoOn) open('./par/');
+    });
+    next.txt.on('pointerdown', () => {
+      if (this.canGoOn) this.playAgain();
+    });
 
     const proto = add(width / 2, 0, () => ui.proto, { size: px(17), colour: Hex.parchmentDim });
 
+    // One question before the ways on, in their place on the screen: asked once
+    // on this device, one tap to answer or to pass. It is the only thing the
+    // game asks a player, and what they knew before is what cannot be counted
+    // any other way.
+    const asking = !once.has('asked:jumis');
+    const question = add(width / 2, 0, () => tally.ask, { size: px(23), colour: Hex.parchment });
+    const answers = (['knew', 'heard', 'new'] as const).map((id) => {
+      const b = this.button(0, 0, tally.answers[id], false);
+      b.txt.on('pointerdown', () => settle(id));
+      return b;
+    });
+    const skip = this.button(0, 0, tally.skip, false);
+    skip.txt.setBackgroundColor('rgba(0,0,0,0)').on('pointerdown', () => settle(null));
+    const askRow = [...answers, skip];
+
     const placeNext = () => {
       more.setY(note.y + note.height / 2 + scaled(16) + more.height / 2);
-      const row = [srcBtn.txt, aboutBtn.txt, next.txt];
-      const total = row.reduce((w, b) => w + b.width, 0) + gap * (row.length - 1);
+      question.setY(more.y);
       const rowY = Math.max(height * 0.855, more.y + more.height / 2 + scaled(20) + next.txt.height / 2);
-      let x = width / 2 - total / 2;
-      row.forEach((b) => {
-        b.setPosition(x + b.width / 2, rowY);
-        x += b.width + gap;
-      });
+      const placeRow = (row: Phaser.GameObjects.Text[]) => {
+        const total = row.reduce((w, b) => w + b.width, 0) + gap * (row.length - 1);
+        let x = width / 2 - total / 2;
+        row.forEach((b) => {
+          b.setPosition(x + b.width / 2, rowY);
+          x += b.width + gap;
+        });
+      };
+      placeRow([srcBtn.txt, aboutBtn.txt, next.txt]);
+      placeRow(askRow.map((b) => b.txt));
       proto.setY(Math.min(height - proto.height / 2 - scaled(8), rowY + next.txt.height / 2 + scaled(14) + proto.height / 2));
     };
     placeNext();
@@ -434,13 +470,42 @@ export class OutroScene extends Phaser.Scene {
     });
     fadeUp(verdict, 3400);
     fadeUp(note, 4100);
-    fadeUp(more, 4500, 600);
-    fadeUp(srcBtn.txt, 4800, 600);
-    fadeUp(aboutBtn.txt, 4800, 600);
+    const ways = [srcBtn.txt, aboutBtn.txt, next.txt];
+    const showWays = (delay: number) => {
+      ways.forEach((b) => b.setVisible(true));
+      fadeUp(more, delay, 600);
+      fadeUp(srcBtn.txt, delay + 300, 600);
+      fadeUp(aboutBtn.txt, delay + 300, 600);
+      fadeUp(next.txt, delay + 300, 600, () => {
+        this.canGoOn = true;
+      });
+    };
+    let answered = false;
+    const settle = (id: keyof typeof tally.answers | null) => {
+      if (answered || !this.skipQuestion) return;
+      answered = true;
+      this.skipQuestion = null;
+      once.mark('asked:jumis');
+      if (id) {
+        track('question', { jumis: id });
+        audio.play('click', { volume: 0.4 });
+      }
+      const gone = [question, ...askRow.map((b) => b.txt)];
+      gone.forEach((o) => o.disableInteractive());
+      this.tweens.killTweensOf(gone);
+      this.tweens.add({ targets: gone, alpha: 0, duration: 250, onComplete: () => gone.forEach((o) => o.setVisible(false)) });
+      showWays(250);
+    };
     fadeUp(proto, 5000, 600);
-    fadeUp(next.txt, 4800, 600, () => {
-      this.canGoOn = true;
-    });
+    if (asking) {
+      // Hidden, not only faint: an unseen button still takes a tap.
+      ways.forEach((b) => b.setVisible(false));
+      fadeUp(question, 4500, 600, () => (this.skipQuestion = () => settle(null)));
+      askRow.forEach((b) => fadeUp(b.txt, 4600, 600));
+    } else {
+      [question, ...askRow.map((b) => b.txt)].forEach((o) => o.setVisible(false));
+      showWays(4500);
+    }
 
     const off = i18n.onChange(() => {
       texts.forEach((x) => x.obj.setText(t(x.loc())));
@@ -448,6 +513,7 @@ export class OutroScene extends Phaser.Scene {
       srcBtn.refresh();
       aboutBtn.refresh();
       next.refresh();
+      askRow.forEach((b) => b.refresh());
       placeNext();
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
